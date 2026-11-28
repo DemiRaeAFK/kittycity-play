@@ -603,7 +603,7 @@ h1 small{display:block;font-size:.32em;color:var(--lav);text-shadow:none;letter-
 </div>
 
 <script>setTimeout(function () { var b = document.getElementById('boot'); if (b) b.className += ' slow'; }, 60000);</script>
-<script>window.__KC_PT={url:"https://ntfy.sh/kitty-city-bugs-26c66a1c82e6c81978a1",b:"b85877e98e"};</script>
+<script>window.__KC_PT={url:"https://ntfy.sh/kitty-city-bugs-26c66a1c82e6c81978a1",b:"ed53c72eb6"};</script>
 <script>window.__KC_TURN={app:"kittycityafk",key:"254d94d5c91d9385dae650e2615b386adfb2"};</script>
 <script>(()=>{function e(e,t,n,r){Object.defineProperty(e,t,{get:n,set:r,enumerable:!0,configurable:!0})}function t(e){return e&&e.__esModule?e.default:e}class n{constructor(){this.chunkedMTU=16300,this._dataCount=1,this.chunk=e=>{let t=[],n=e.byteLength,r=Math.ceil(n/this.chunkedMTU),i=0,o=0;for(;o<n;){let s=Math.min(n,o+this.chunkedMTU),a=e.slice(o,s),c={__peerData:this._dataCount,n:i,data:a,total:r};t.push(c),o=s,i++}return this._dataCount++,t}}}class r{append_buffer(e){this.flush(),this._parts.push(e)}append(e){this._pieces.push(e)}flush(){if(this._pieces.length>0){let e=new Uint8Array(this._pieces);this._parts.push(e),this._pieces=[]}}toArrayBuffer(){let e=[];for(let t of this._parts)e.push(t);return function(e){let t=0;for(let n of e)t+=n.byteLength;let n=new Uint8Array(t),r=0;for(let t of e){let e=new Uint8Array(t.buffer,t.byteOffset,t.byteLength);n.set(e,r),r+=t.byteLength}return n}(e).buffer}constructor(){this.encoder=new TextEncoder,this._pieces=[],this._parts=[]}}function i(e){return new s(e).unpack()}function o(e){let t=new a,n=t.pack(e);return n instanceof Promise?n.then(()=>t.getBuffer()):t.getBuffer()}class s{unpack(){let e;let t=this.unpack_uint8();if(t<128)return t;if((224^t)<32)return(224^t)-32;if((e=160^t)<=15)return this.unpack_raw(e);if((e=176^t)<=15)return this.unpack_string(e);if((e=144^t)<=15)return this.unpack_array(e);if((e=128^t)<=15)return this.unpack_map(e);switch(t){case 192:return null;case 193:case 212:case 213:case 214:case 215:return;case 194:return!1;case 195:return!0;case 202:return this.unpack_float();case 203:return this.unpack_double();case 204:return this.unpack_uint8();case 205:return this.unpack_uint16();case 206:return this.unpack_uint32();case 207:return this.unpack_uint64();case 208:return this.unpack_int8();case 209:return this.unpack_int16();case 210:return this.unpack_int32();case 211:return this.unpack_int64();case 216:return e=this.unpack_uint16(),this.unpack_string(e);case 217:return e=this.unpack_uint32(),this.unpack_string(e);case 218:return e=this.unpack_uint16(),this.unpack_raw(e);case 219:return e=this.unpack_uint32(),this.unpack_raw(e);case 220:return e=this.unpack_uint16(),this.unpack_array(e);case 221:return e=this.unpack_uint32(),this.unpack_array(e);case 222:return e=this.unpack_uint16(),this.unpack_map(e);case 223:return e=this.unpack_uint32(),this.unpack_map(e)}}unpack_uint8(){let e=255&this.dataView[this.index];return this.index++,e}unpack_uint16(){let e=this.read(2),t=(255&e[0])*256+(255&e[1]);return this.index+=2,t}unpack_uint32(){let e=this.read(4),t=((256*e[0]+e[1])*256+e[2])*256+e[3];return this.index+=4,t}unpack_uint64(){let e=this.read(8),t=((((((256*e[0]+e[1])*256+e[2])*256+e[3])*256+e[4])*256+e[5])*256+e[6])*256+e[7];return this.index+=8,t}unpack_int8(){let e=this.unpack_uint8();return e<128?e:e-256}unpack_int16(){let e=this.unpack_uint16();return e<32768?e:e-65536}unpack_int32(){let e=this.unpack_uint32();return e<2147483648?e:e-4294967296}unpack_int64(){let e=this.unpack_uint64();return e<0x7fffffffffffffff?e:e-18446744073709552e3}unpack_raw(e){if(this.length<this.index+e)throw Error(`BinaryPackFailure: index is out of range ${this.index} ${e} ${this.length}`);let t=this.dataBuffer.slice(this.index,this.index+e);return this.index+=e,t}unpack_string(e){let t,n;let r=this.read(e),i=0,o="";for(;i<e;)(t=r[i])<160?(n=t,i++):(192^t)<32?(n=(31&t)<<6|63&r[i+1],i+=2):(224^t)<16?(n=(15&t)<<12|(63&r[i+1])<<6|63&r[i+2],i+=3):(n=(7&t)<<18|(63&r[i+1])<<12|(63&r[i+2])<<6|63&r[i+3],i+=4),o+=String.fromCodePoint(n);return this.index+=e,o}unpack_array(e){let t=Array(e);for(let n=0;n<e;n++)t[n]=this.unpack();return t}unpack_map(e){let t={};for(let n=0;n<e;n++)t[this.unpack()]=this.unpack();return t}unpack_float(){let e=this.unpack_uint32();return(0==e>>31?1:-1)*(8388607&e|8388608)*2**((e>>23&255)-127-23)}unpack_double(){let e=this.unpack_uint32(),t=this.unpack_uint32(),n=(e>>20&2047)-1023;return(0==e>>31?1:-1)*((1048575&e|1048576)*2**(n-20)+t*2**(n-52))}read(e){let t=this.index;if(t+e<=this.length)return this.dataView.subarray(t,t+e);throw Error("BinaryPackFailure: read index out of range")}constructor(e){this.index=0,this.dataBuffer=e,this.dataView=new Uint8Array(this.dataBuffer),this.length=this.dataBuffer.byteLength}}class a{getBuffer(){return this._bufferBuilder.toArrayBuffer()}pack(e){if("string"==typeof e)this.pack_string(e);else if("number"==typeof e)Math.floor(e)===e?this.pack_integer(e):this.pack_double(e);else if("boolean"==typeof e)!0===e?this._bufferBuilder.append(195):!1===e&&this._bufferBuilder.append(194);else if(void 0===e)this._bufferBuilder.append(192);else if("object"==typeof e){if(null===e)this._bufferBuilder.append(192);else{let t=e.constructor;if(e instanceof Array){let t=this.pack_array(e);if(t instanceof Promise)return t.then(()=>this._bufferBuilder.flush())}else if(e instanceof ArrayBuffer)this.pack_bin(new Uint8Array(e));else if("BYTES_PER_ELEMENT"in e)this.pack_bin(new Uint8Array(e.buffer,e.byteOffset,e.byteLength));else if(e instanceof Date)this.pack_string(e.toString());else if(e instanceof Blob)return e.arrayBuffer().then(e=>{this.pack_bin(new Uint8Array(e)),this._bufferBuilder.flush()});else if(t==Object||t.toString().startsWith("class")){let t=this.pack_object(e);if(t instanceof Promise)return t.then(()=>this._bufferBuilder.flush())}else throw Error(`Type "${t.toString()}" not yet supported`)}}else throw Error(`Type "${typeof e}" not yet supported`);this._bufferBuilder.flush()}pack_bin(e){let t=e.length;if(t<=15)this.pack_uint8(160+t);else if(t<=65535)this._bufferBuilder.append(218),this.pack_uint16(t);else if(t<=4294967295)this._bufferBuilder.append(219),this.pack_uint32(t);else throw Error("Invalid length");this._bufferBuilder.append_buffer(e)}pack_string(e){let t=this._textEncoder.encode(e),n=t.length;if(n<=15)this.pack_uint8(176+n);else if(n<=65535)this._bufferBuilder.append(216),this.pack_uint16(n);else if(n<=4294967295)this._bufferBuilder.append(217),this.pack_uint32(n);else throw Error("Invalid length");this._bufferBuilder.append_buffer(t)}pack_array(e){let t=e.length;if(t<=15)this.pack_uint8(144+t);else if(t<=65535)this._bufferBuilder.append(220),this.pack_uint16(t);else if(t<=4294967295)this._bufferBuilder.append(221),this.pack_uint32(t);else throw Error("Invalid length");let n=r=>{if(r<t){let t=this.pack(e[r]);return t instanceof Promise?t.then(()=>n(r+1)):n(r+1)}};return n(0)}pack_integer(e){if(e>=-32&&e<=127)this._bufferBuilder.append(255&e);else if(e>=0&&e<=255)this._bufferBuilder.append(204),this.pack_uint8(e);else if(e>=-128&&e<=127)this._bufferBuilder.append(208),this.pack_int8(e);else if(e>=0&&e<=65535)this._bufferBuilder.append(205),this.pack_uint16(e);else if(e>=-32768&&e<=32767)this._bufferBuilder.append(209),this.pack_int16(e);else if(e>=0&&e<=4294967295)this._bufferBuilder.append(206),this.pack_uint32(e);else if(e>=-2147483648&&e<=2147483647)this._bufferBuilder.append(210),this.pack_int32(e);else if(e>=-0x8000000000000000&&e<=0x7fffffffffffffff)this._bufferBuilder.append(211),this.pack_int64(e);else if(e>=0&&e<=18446744073709552e3)this._bufferBuilder.append(207),this.pack_uint64(e);else throw Error("Invalid integer")}pack_double(e){let t=0;e<0&&(t=1,e=-e);let n=Math.floor(Math.log(e)/Math.LN2),r=Math.floor((e/2**n-1)*4503599627370496),i=t<<31|n+1023<<20|r/4294967296&1048575;this._bufferBuilder.append(203),this.pack_int32(i),this.pack_int32(r%4294967296)}pack_object(e){let t=Object.keys(e),n=t.length;if(n<=15)this.pack_uint8(128+n);else if(n<=65535)this._bufferBuilder.append(222),this.pack_uint16(n);else if(n<=4294967295)this._bufferBuilder.append(223),this.pack_uint32(n);else throw Error("Invalid length");let r=n=>{if(n<t.length){let i=t[n];if(e.hasOwnProperty(i)){this.pack(i);let t=this.pack(e[i]);if(t instanceof Promise)return t.then(()=>r(n+1))}return r(n+1)}};return r(0)}pack_uint8(e){this._bufferBuilder.append(e)}pack_uint16(e){this._bufferBuilder.append(e>>8),this._bufferBuilder.append(255&e)}pack_uint32(e){let t=4294967295&e;this._bufferBuilder.append((4278190080&t)>>>24),this._bufferBuilder.append((16711680&t)>>>16),this._bufferBuilder.append((65280&t)>>>8),this._bufferBuilder.append(255&t)}pack_uint64(e){let t=e/4294967296,n=e%4294967296;this._bufferBuilder.append((4278190080&t)>>>24),this._bufferBuilder.append((16711680&t)>>>16),this._bufferBuilder.append((65280&t)>>>8),this._bufferBuilder.append(255&t),this._bufferBuilder.append((4278190080&n)>>>24),this._bufferBuilder.append((16711680&n)>>>16),this._bufferBuilder.append((65280&n)>>>8),this._bufferBuilder.append(255&n)}pack_int8(e){this._bufferBuilder.append(255&e)}pack_int16(e){this._bufferBuilder.append((65280&e)>>8),this._bufferBuilder.append(255&e)}pack_int32(e){this._bufferBuilder.append(e>>>24&255),this._bufferBuilder.append((16711680&e)>>>16),this._bufferBuilder.append((65280&e)>>>8),this._bufferBuilder.append(255&e)}pack_int64(e){let t=Math.floor(e/4294967296),n=e%4294967296;this._bufferBuilder.append((4278190080&t)>>>24),this._bufferBuilder.append((16711680&t)>>>16),this._bufferBuilder.append((65280&t)>>>8),this._bufferBuilder.append(255&t),this._bufferBuilder.append((4278190080&n)>>>24),this._bufferBuilder.append((16711680&n)>>>16),this._bufferBuilder.append((65280&n)>>>8),this._bufferBuilder.append(255&n)}constructor(){this._bufferBuilder=new r,this._textEncoder=new TextEncoder}}let c=!0,l=!0;function p(e,t,n){let r=e.match(t);return r&&r.length>=n&&parseInt(r[n],10)}function d(e,t,n){if(!e.RTCPeerConnection)return;let r=e.RTCPeerConnection.prototype,i=r.addEventListener;r.addEventListener=function(e,r){if(e!==t)return i.apply(this,arguments);let o=e=>{let t=n(e);t&&(r.handleEvent?r.handleEvent(t):r(t))};return this._eventMap=this._eventMap||{},this._eventMap[t]||(this._eventMap[t]=new Map),this._eventMap[t].set(r,o),i.apply(this,[e,o])};let o=r.removeEventListener;r.removeEventListener=function(e,n){if(e!==t||!this._eventMap||!this._eventMap[t]||!this._eventMap[t].has(n))return o.apply(this,arguments);let r=this._eventMap[t].get(n);return this._eventMap[t].delete(n),0===this._eventMap[t].size&&delete this._eventMap[t],0===Object.keys(this._eventMap).length&&delete this._eventMap,o.apply(this,[e,r])},Object.defineProperty(r,"on"+t,{get(){return this["_on"+t]},set(e){this["_on"+t]&&(this.removeEventListener(t,this["_on"+t]),delete this["_on"+t]),e&&this.addEventListener(t,this["_on"+t]=e)},enumerable:!0,configurable:!0})}function h(e){return"boolean"!=typeof e?Error("Argument type: "+typeof e+". Please use a boolean."):(c=e,e?"adapter.js logging disabled":"adapter.js logging enabled")}function u(e){return"boolean"!=typeof e?Error("Argument type: "+typeof e+". Please use a boolean."):(l=!e,"adapter.js deprecation warnings "+(e?"disabled":"enabled"))}function f(){"object"!=typeof window||c||"undefined"==typeof console||"function"!=typeof console.log||console.log.apply(console,arguments)}function m(e,t){l&&console.warn(e+" is deprecated, please use "+t+" instead.")}function g(e){return"[object Object]"===Object.prototype.toString.call(e)}function y(e,t,n){let r=n?"outbound-rtp":"inbound-rtp",i=new Map;if(null===t)return i;let o=[];return e.forEach(e=>{"track"===e.type&&e.trackIdentifier===t.id&&o.push(e)}),o.forEach(t=>{e.forEach(n=>{n.type===r&&n.trackId===t.id&&function e(t,n,r){!n||r.has(n.id)||(r.set(n.id,n),Object.keys(n).forEach(i=>{i.endsWith("Id")?e(t,t.get(n[i]),r):i.endsWith("Ids")&&n[i].forEach(n=>{e(t,t.get(n),r)})}))}(e,n,i)})}),i}var _,C,b,v,k,T,S,R,P,w,E,D,x,I,M,O,j={};function L(e,t){let n=e&&e.navigator;if(!n.mediaDevices)return;let r=function(e){if("object"!=typeof e||e.mandatory||e.optional)return e;let t={};return Object.keys(e).forEach(n=>{if("require"===n||"advanced"===n||"mediaSource"===n)return;let r="object"==typeof e[n]?e[n]:{ideal:e[n]};void 0!==r.exact&&"number"==typeof r.exact&&(r.min=r.max=r.exact);let i=function(e,t){return e?e+t.charAt(0).toUpperCase()+t.slice(1):"deviceId"===t?"sourceId":t};if(void 0!==r.ideal){t.optional=t.optional||[];let e={};"number"==typeof r.ideal?(e[i("min",n)]=r.ideal,t.optional.push(e),(e={})[i("max",n)]=r.ideal):e[i("",n)]=r.ideal,t.optional.push(e)}void 0!==r.exact&&"number"!=typeof r.exact?(t.mandatory=t.mandatory||{},t.mandatory[i("",n)]=r.exact):["min","max"].forEach(e=>{void 0!==r[e]&&(t.mandatory=t.mandatory||{},t.mandatory[i(e,n)]=r[e])})}),e.advanced&&(t.optional=(t.optional||[]).concat(e.advanced)),t},i=function(e,i){if(t.version>=61)return i(e);if((e=JSON.parse(JSON.stringify(e)))&&"object"==typeof e.audio){let t=function(e,t,n){t in e&&!(n in e)&&(e[n]=e[t],delete e[t])};t((e=JSON.parse(JSON.stringify(e))).audio,"autoGainControl","googAutoGainControl"),t(e.audio,"noiseSuppression","googNoiseSuppression"),e.audio=r(e.audio)}if(e&&"object"==typeof e.video){let o=e.video.facingMode;o=o&&("object"==typeof o?o:{ideal:o});let s=t.version<66;if(o&&("user"===o.exact||"environment"===o.exact||"user"===o.ideal||"environment"===o.ideal)&&!(n.mediaDevices.getSupportedConstraints&&n.mediaDevices.getSupportedConstraints().facingMode&&!s)){let t;if(delete e.video.facingMode,"environment"===o.exact||"environment"===o.ideal?t=["back","rear"]:("user"===o.exact||"user"===o.ideal)&&(t=["front"]),t)return n.mediaDevices.enumerateDevices().then(n=>{let s=(n=n.filter(e=>"videoinput"===e.kind)).find(e=>t.some(t=>e.label.toLowerCase().includes(t)));return!s&&n.length&&t.includes("back")&&(s=n[n.length-1]),s&&(e.video.deviceId=o.exact?{exact:s.deviceId}:{ideal:s.deviceId}),e.video=r(e.video),f("chrome: "+JSON.stringify(e)),i(e)})}e.video=r(e.video)}return f("chrome: "+JSON.stringify(e)),i(e)},o=function(e){return t.version>=64?e:{name:({PermissionDeniedError:"NotAllowedError",PermissionDismissedError:"NotAllowedError",InvalidStateError:"NotAllowedError",DevicesNotFoundError:"NotFoundError",ConstraintNotSatisfiedError:"OverconstrainedError",TrackStartError:"NotReadableError",MediaDeviceFailedDueToShutdown:"NotAllowedError",MediaDeviceKillSwitchOn:"NotAllowedError",TabCaptureError:"AbortError",ScreenCaptureError:"AbortError",DeviceCaptureError:"AbortError"})[e.name]||e.name,message:e.message,constraint:e.constraint||e.constraintName,toString(){return this.name+(this.message&&": ")+this.message}}};if(n.getUserMedia=(function(e,t,r){i(e,e=>{n.webkitGetUserMedia(e,t,e=>{r&&r(o(e))})})}).bind(n),n.mediaDevices.getUserMedia){let e=n.mediaDevices.getUserMedia.bind(n.mediaDevices);n.mediaDevices.getUserMedia=function(t){return i(t,t=>e(t).then(e=>{if(t.audio&&!e.getAudioTracks().length||t.video&&!e.getVideoTracks().length)throw e.getTracks().forEach(e=>{e.stop()}),new DOMException("","NotFoundError");return e},e=>Promise.reject(o(e))))}}}function A(e){e.MediaStream=e.MediaStream||e.webkitMediaStream}function B(e){if("object"!=typeof e||!e.RTCPeerConnection||"ontrack"in e.RTCPeerConnection.prototype)d(e,"track",e=>(e.transceiver||Object.defineProperty(e,"transceiver",{value:{receiver:e.receiver}}),e));else{Object.defineProperty(e.RTCPeerConnection.prototype,"ontrack",{get(){return this._ontrack},set(e){this._ontrack&&this.removeEventListener("track",this._ontrack),this.addEventListener("track",this._ontrack=e)},enumerable:!0,configurable:!0});let t=e.RTCPeerConnection.prototype.setRemoteDescription;e.RTCPeerConnection.prototype.setRemoteDescription=function(){return this._ontrackpoly||(this._ontrackpoly=t=>{t.stream.addEventListener("addtrack",n=>{let r;r=e.RTCPeerConnection.prototype.getReceivers?this.getReceivers().find(e=>e.track&&e.track.id===n.track.id):{track:n.track};let i=new Event("track");i.track=n.track,i.receiver=r,i.transceiver={receiver:r},i.streams=[t.stream],this.dispatchEvent(i)}),t.stream.getTracks().forEach(n=>{let r;r=e.RTCPeerConnection.prototype.getReceivers?this.getReceivers().find(e=>e.track&&e.track.id===n.id):{track:n};let i=new Event("track");i.track=n,i.receiver=r,i.transceiver={receiver:r},i.streams=[t.stream],this.dispatchEvent(i)})},this.addEventListener("addstream",this._ontrackpoly)),t.apply(this,arguments)}}}function F(e){if("object"==typeof e&&e.RTCPeerConnection&&!("getSenders"in e.RTCPeerConnection.prototype)&&"createDTMFSender"in e.RTCPeerConnection.prototype){let t=function(e,t){return{track:t,get dtmf(){return void 0===this._dtmf&&("audio"===t.kind?this._dtmf=e.createDTMFSender(t):this._dtmf=null),this._dtmf},_pc:e}};if(!e.RTCPeerConnection.prototype.getSenders){e.RTCPeerConnection.prototype.getSenders=function(){return this._senders=this._senders||[],this._senders.slice()};let n=e.RTCPeerConnection.prototype.addTrack;e.RTCPeerConnection.prototype.addTrack=function(e,r){let i=n.apply(this,arguments);return i||(i=t(this,e),this._senders.push(i)),i};let r=e.RTCPeerConnection.prototype.removeTrack;e.RTCPeerConnection.prototype.removeTrack=function(e){r.apply(this,arguments);let t=this._senders.indexOf(e);-1!==t&&this._senders.splice(t,1)}}let n=e.RTCPeerConnection.prototype.addStream;e.RTCPeerConnection.prototype.addStream=function(e){this._senders=this._senders||[],n.apply(this,[e]),e.getTracks().forEach(e=>{this._senders.push(t(this,e))})};let r=e.RTCPeerConnection.prototype.removeStream;e.RTCPeerConnection.prototype.removeStream=function(e){this._senders=this._senders||[],r.apply(this,[e]),e.getTracks().forEach(e=>{let t=this._senders.find(t=>t.track===e);t&&this._senders.splice(this._senders.indexOf(t),1)})}}else if("object"==typeof e&&e.RTCPeerConnection&&"getSenders"in e.RTCPeerConnection.prototype&&"createDTMFSender"in e.RTCPeerConnection.prototype&&e.RTCRtpSender&&!("dtmf"in e.RTCRtpSender.prototype)){let t=e.RTCPeerConnection.prototype.getSenders;e.RTCPeerConnection.prototype.getSenders=function(){let e=t.apply(this,[]);return e.forEach(e=>e._pc=this),e},Object.defineProperty(e.RTCRtpSender.prototype,"dtmf",{get(){return void 0===this._dtmf&&("audio"===this.track.kind?this._dtmf=this._pc.createDTMFSender(this.track):this._dtmf=null),this._dtmf}})}}function U(e){if(!("object"==typeof e&&e.RTCPeerConnection&&e.RTCRtpSender&&e.RTCRtpReceiver))return;if(!("getStats"in e.RTCRtpSender.prototype)){let t=e.RTCPeerConnection.prototype.getSenders;t&&(e.RTCPeerConnection.prototype.getSenders=function(){let e=t.apply(this,[]);return e.forEach(e=>e._pc=this),e});let n=e.RTCPeerConnection.prototype.addTrack;n&&(e.RTCPeerConnection.prototype.addTrack=function(){let e=n.apply(this,arguments);return e._pc=this,e}),e.RTCRtpSender.prototype.getStats=function(){let e=this;return this._pc.getStats().then(t=>y(t,e.track,!0))}}if(!("getStats"in e.RTCRtpReceiver.prototype)){let t=e.RTCPeerConnection.prototype.getReceivers;t&&(e.RTCPeerConnection.prototype.getReceivers=function(){let e=t.apply(this,[]);return e.forEach(e=>e._pc=this),e}),d(e,"track",e=>(e.receiver._pc=e.srcElement,e)),e.RTCRtpReceiver.prototype.getStats=function(){let e=this;return this._pc.getStats().then(t=>y(t,e.track,!1))}}if(!("getStats"in e.RTCRtpSender.prototype&&"getStats"in e.RTCRtpReceiver.prototype))return;let t=e.RTCPeerConnection.prototype.getStats;e.RTCPeerConnection.prototype.getStats=function(){if(arguments.length>0&&arguments[0]instanceof e.MediaStreamTrack){let e,t,n;let r=arguments[0];return(this.getSenders().forEach(t=>{t.track===r&&(e?n=!0:e=t)}),this.getReceivers().forEach(e=>(e.track===r&&(t?n=!0:t=e),e.track===r)),n||e&&t)?Promise.reject(new DOMException("There are more than one sender or receiver for the track.","InvalidAccessError")):e?e.getStats():t?t.getStats():Promise.reject(new DOMException("There is no sender or receiver for the track.","InvalidAccessError"))}return t.apply(this,arguments)}}function z(e){e.RTCPeerConnection.prototype.getLocalStreams=function(){return this._shimmedLocalStreams=this._shimmedLocalStreams||{},Object.keys(this._shimmedLocalStreams).map(e=>this._shimmedLocalStreams[e][0])};let t=e.RTCPeerConnection.prototype.addTrack;e.RTCPeerConnection.prototype.addTrack=function(e,n){if(!n)return t.apply(this,arguments);this._shimmedLocalStreams=this._shimmedLocalStreams||{};let r=t.apply(this,arguments);return this._shimmedLocalStreams[n.id]?-1===this._shimmedLocalStreams[n.id].indexOf(r)&&this._shimmedLocalStreams[n.id].push(r):this._shimmedLocalStreams[n.id]=[n,r],r};let n=e.RTCPeerConnection.prototype.addStream;e.RTCPeerConnection.prototype.addStream=function(e){this._shimmedLocalStreams=this._shimmedLocalStreams||{},e.getTracks().forEach(e=>{if(this.getSenders().find(t=>t.track===e))throw new DOMException("Track already exists.","InvalidAccessError")});let t=this.getSenders();n.apply(this,arguments);let r=this.getSenders().filter(e=>-1===t.indexOf(e));this._shimmedLocalStreams[e.id]=[e].concat(r)};let r=e.RTCPeerConnection.prototype.removeStream;e.RTCPeerConnection.prototype.removeStream=function(e){return this._shimmedLocalStreams=this._shimmedLocalStreams||{},delete this._shimmedLocalStreams[e.id],r.apply(this,arguments)};let i=e.RTCPeerConnection.prototype.removeTrack;e.RTCPeerConnection.prototype.removeTrack=function(e){return this._shimmedLocalStreams=this._shimmedLocalStreams||{},e&&Object.keys(this._shimmedLocalStreams).forEach(t=>{let n=this._shimmedLocalStreams[t].indexOf(e);-1!==n&&this._shimmedLocalStreams[t].splice(n,1),1===this._shimmedLocalStreams[t].length&&delete this._shimmedLocalStreams[t]}),i.apply(this,arguments)}}function N(e,t){if(!e.RTCPeerConnection)return;if(e.RTCPeerConnection.prototype.addTrack&&t.version>=65)return z(e);let n=e.RTCPeerConnection.prototype.getLocalStreams;e.RTCPeerConnection.prototype.getLocalStreams=function(){let e=n.apply(this);return this._reverseStreams=this._reverseStreams||{},e.map(e=>this._reverseStreams[e.id])};let r=e.RTCPeerConnection.prototype.addStream;e.RTCPeerConnection.prototype.addStream=function(t){if(this._streams=this._streams||{},this._reverseStreams=this._reverseStreams||{},t.getTracks().forEach(e=>{if(this.getSenders().find(t=>t.track===e))throw new DOMException("Track already exists.","InvalidAccessError")}),!this._reverseStreams[t.id]){let n=new e.MediaStream(t.getTracks());this._streams[t.id]=n,this._reverseStreams[n.id]=t,t=n}r.apply(this,[t])};let i=e.RTCPeerConnection.prototype.removeStream;function o(e,t){let n=t.sdp;return Object.keys(e._reverseStreams||[]).forEach(t=>{let r=e._reverseStreams[t],i=e._streams[r.id];n=n.replace(RegExp(i.id,"g"),r.id)}),new RTCSessionDescription({type:t.type,sdp:n})}e.RTCPeerConnection.prototype.removeStream=function(e){this._streams=this._streams||{},this._reverseStreams=this._reverseStreams||{},i.apply(this,[this._streams[e.id]||e]),delete this._reverseStreams[this._streams[e.id]?this._streams[e.id].id:e.id],delete this._streams[e.id]},e.RTCPeerConnection.prototype.addTrack=function(t,n){if("closed"===this.signalingState)throw new DOMException("The RTCPeerConnection's signalingState is 'closed'.","InvalidStateError");let r=[].slice.call(arguments,1);if(1!==r.length||!r[0].getTracks().find(e=>e===t))throw new DOMException("The adapter.js addTrack polyfill only supports a single  stream which is associated with the specified track.","NotSupportedError");if(this.getSenders().find(e=>e.track===t))throw new DOMException("Track already exists.","InvalidAccessError");this._streams=this._streams||{},this._reverseStreams=this._reverseStreams||{};let i=this._streams[n.id];if(i)i.addTrack(t),Promise.resolve().then(()=>{this.dispatchEvent(new Event("negotiationneeded"))});else{let r=new e.MediaStream([t]);this._streams[n.id]=r,this._reverseStreams[r.id]=n,this.addStream(r)}return this.getSenders().find(e=>e.track===t)},["createOffer","createAnswer"].forEach(function(t){let n=e.RTCPeerConnection.prototype[t];e.RTCPeerConnection.prototype[t]=({[t](){let e=arguments,t=arguments.length&&"function"==typeof arguments[0];return t?n.apply(this,[t=>{let n=o(this,t);e[0].apply(null,[n])},t=>{e[1]&&e[1].apply(null,t)},arguments[2]]):n.apply(this,arguments).then(e=>o(this,e))}})[t]});let s=e.RTCPeerConnection.prototype.setLocalDescription;e.RTCPeerConnection.prototype.setLocalDescription=function(){var e,t;let n;return arguments.length&&arguments[0].type&&(arguments[0]=(e=this,t=arguments[0],n=t.sdp,Object.keys(e._reverseStreams||[]).forEach(t=>{let r=e._reverseStreams[t],i=e._streams[r.id];n=n.replace(RegExp(r.id,"g"),i.id)}),new RTCSessionDescription({type:t.type,sdp:n}))),s.apply(this,arguments)};let a=Object.getOwnPropertyDescriptor(e.RTCPeerConnection.prototype,"localDescription");Object.defineProperty(e.RTCPeerConnection.prototype,"localDescription",{get(){let e=a.get.apply(this);return""===e.type?e:o(this,e)}}),e.RTCPeerConnection.prototype.removeTrack=function(e){let t;if("closed"===this.signalingState)throw new DOMException("The RTCPeerConnection's signalingState is 'closed'.","InvalidStateError");if(!e._pc)throw new DOMException("Argument 1 of RTCPeerConnection.removeTrack does not implement interface RTCRtpSender.","TypeError");if(e._pc!==this)throw new DOMException("Sender was not created by this connection.","InvalidAccessError");this._streams=this._streams||{},Object.keys(this._streams).forEach(n=>{this._streams[n].getTracks().find(t=>e.track===t)&&(t=this._streams[n])}),t&&(1===t.getTracks().length?this.removeStream(this._reverseStreams[t.id]):t.removeTrack(e.track),this.dispatchEvent(new Event("negotiationneeded")))}}function $(e,t){!e.RTCPeerConnection&&e.webkitRTCPeerConnection&&(e.RTCPeerConnection=e.webkitRTCPeerConnection),e.RTCPeerConnection&&t.version<53&&["setLocalDescription","setRemoteDescription","addIceCandidate"].forEach(function(t){let n=e.RTCPeerConnection.prototype[t];e.RTCPeerConnection.prototype[t]=({[t](){return arguments[0]=new("addIceCandidate"===t?e.RTCIceCandidate:e.RTCSessionDescription)(arguments[0]),n.apply(this,arguments)}})[t]})}function J(e,t){d(e,"negotiationneeded",e=>{let n=e.target;if(!(t.version<72)&&(!n.getConfiguration||"plan-b"!==n.getConfiguration().sdpSemantics)||"stable"===n.signalingState)return e})}e(j,"shimMediaStream",()=>A),e(j,"shimOnTrack",()=>B),e(j,"shimGetSendersWithDtmf",()=>F),e(j,"shimSenderReceiverGetStats",()=>U),e(j,"shimAddTrackRemoveTrackWithNative",()=>z),e(j,"shimAddTrackRemoveTrack",()=>N),e(j,"shimPeerConnection",()=>$),e(j,"fixNegotiationNeeded",()=>J),e(j,"shimGetUserMedia",()=>L);var V={};function G(e,t){let n=e&&e.navigator,r=e&&e.MediaStreamTrack;if(n.getUserMedia=function(e,t,r){m("navigator.getUserMedia","navigator.mediaDevices.getUserMedia"),n.mediaDevices.getUserMedia(e).then(t,r)},!(t.version>55&&"autoGainControl"in n.mediaDevices.getSupportedConstraints())){let e=function(e,t,n){t in e&&!(n in e)&&(e[n]=e[t],delete e[t])},t=n.mediaDevices.getUserMedia.bind(n.mediaDevices);if(n.mediaDevices.getUserMedia=function(n){return"object"==typeof n&&"object"==typeof n.audio&&(e((n=JSON.parse(JSON.stringify(n))).audio,"autoGainControl","mozAutoGainControl"),e(n.audio,"noiseSuppression","mozNoiseSuppression")),t(n)},r&&r.prototype.getSettings){let t=r.prototype.getSettings;r.prototype.getSettings=function(){let n=t.apply(this,arguments);return e(n,"mozAutoGainControl","autoGainControl"),e(n,"mozNoiseSuppression","noiseSuppression"),n}}if(r&&r.prototype.applyConstraints){let t=r.prototype.applyConstraints;r.prototype.applyConstraints=function(n){return"audio"===this.kind&&"object"==typeof n&&(e(n=JSON.parse(JSON.stringify(n)),"autoGainControl","mozAutoGainControl"),e(n,"noiseSuppression","mozNoiseSuppression")),t.apply(this,[n])}}}}function W(e,t){e.navigator.mediaDevices&&"getDisplayMedia"in e.navigator.mediaDevices||!e.navigator.mediaDevices||(e.navigator.mediaDevices.getDisplayMedia=function(n){if(!(n&&n.video)){let e=new DOMException("getDisplayMedia without video constraints is undefined");return e.name="NotFoundError",e.code=8,Promise.reject(e)}return!0===n.video?n.video={mediaSource:t}:n.video.mediaSource=t,e.navigator.mediaDevices.getUserMedia(n)})}function H(e){"object"==typeof e&&e.RTCTrackEvent&&"receiver"in e.RTCTrackEvent.prototype&&!("transceiver"in e.RTCTrackEvent.prototype)&&Object.defineProperty(e.RTCTrackEvent.prototype,"transceiver",{get(){return{receiver:this.receiver}}})}function Y(e,t){if("object"!=typeof e||!(e.RTCPeerConnection||e.mozRTCPeerConnection))return;!e.RTCPeerConnection&&e.mozRTCPeerConnection&&(e.RTCPeerConnection=e.mozRTCPeerConnection),t.version<53&&["setLocalDescription","setRemoteDescription","addIceCandidate"].forEach(function(t){let n=e.RTCPeerConnection.prototype[t];e.RTCPeerConnection.prototype[t]=({[t](){return arguments[0]=new("addIceCandidate"===t?e.RTCIceCandidate:e.RTCSessionDescription)(arguments[0]),n.apply(this,arguments)}})[t]});let n={inboundrtp:"inbound-rtp",outboundrtp:"outbound-rtp",candidatepair:"candidate-pair",localcandidate:"local-candidate",remotecandidate:"remote-candidate"},r=e.RTCPeerConnection.prototype.getStats;e.RTCPeerConnection.prototype.getStats=function(){let[e,i,o]=arguments;return r.apply(this,[e||null]).then(e=>{if(t.version<53&&!i)try{e.forEach(e=>{e.type=n[e.type]||e.type})}catch(t){if("TypeError"!==t.name)throw t;e.forEach((t,r)=>{e.set(r,Object.assign({},t,{type:n[t.type]||t.type}))})}return e}).then(i,o)}}function K(e){if(!("object"==typeof e&&e.RTCPeerConnection&&e.RTCRtpSender)||e.RTCRtpSender&&"getStats"in e.RTCRtpSender.prototype)return;let t=e.RTCPeerConnection.prototype.getSenders;t&&(e.RTCPeerConnection.prototype.getSenders=function(){let e=t.apply(this,[]);return e.forEach(e=>e._pc=this),e});let n=e.RTCPeerConnection.prototype.addTrack;n&&(e.RTCPeerConnection.prototype.addTrack=function(){let e=n.apply(this,arguments);return e._pc=this,e}),e.RTCRtpSender.prototype.getStats=function(){return this.track?this._pc.getStats(this.track):Promise.resolve(new Map)}}function X(e){if(!("object"==typeof e&&e.RTCPeerConnection&&e.RTCRtpSender)||e.RTCRtpSender&&"getStats"in e.RTCRtpReceiver.prototype)return;let t=e.RTCPeerConnection.prototype.getReceivers;t&&(e.RTCPeerConnection.prototype.getReceivers=function(){let e=t.apply(this,[]);return e.forEach(e=>e._pc=this),e}),d(e,"track",e=>(e.receiver._pc=e.srcElement,e)),e.RTCRtpReceiver.prototype.getStats=function(){return this._pc.getStats(this.track)}}function q(e){!e.RTCPeerConnection||"removeStream"in e.RTCPeerConnection.prototype||(e.RTCPeerConnection.prototype.removeStream=function(e){m("removeStream","removeTrack"),this.getSenders().forEach(t=>{t.track&&e.getTracks().includes(t.track)&&this.removeTrack(t)})})}function Q(e){e.DataChannel&&!e.RTCDataChannel&&(e.RTCDataChannel=e.DataChannel)}function Z(e){if(!("object"==typeof e&&e.RTCPeerConnection))return;let t=e.RTCPeerConnection.prototype.addTransceiver;t&&(e.RTCPeerConnection.prototype.addTransceiver=function(){this.setParametersPromises=[];let e=arguments[1]&&arguments[1].sendEncodings;void 0===e&&(e=[]);let n=(e=[...e]).length>0;n&&e.forEach(e=>{if("rid"in e&&!/^[a-z0-9]{0,16}$/i.test(e.rid))throw TypeError("Invalid RID value provided.");if("scaleResolutionDownBy"in e&&!(parseFloat(e.scaleResolutionDownBy)>=1))throw RangeError("scale_resolution_down_by must be >= 1.0");if("maxFramerate"in e&&!(parseFloat(e.maxFramerate)>=0))throw RangeError("max_framerate must be >= 0.0")});let r=t.apply(this,arguments);if(n){let{sender:t}=r,n=t.getParameters();"encodings"in n&&(1!==n.encodings.length||0!==Object.keys(n.encodings[0]).length)||(n.encodings=e,t.sendEncodings=e,this.setParametersPromises.push(t.setParameters(n).then(()=>{delete t.sendEncodings}).catch(()=>{delete t.sendEncodings})))}return r})}function ee(e){if(!("object"==typeof e&&e.RTCRtpSender))return;let t=e.RTCRtpSender.prototype.getParameters;t&&(e.RTCRtpSender.prototype.getParameters=function(){let e=t.apply(this,arguments);return"encodings"in e||(e.encodings=[].concat(this.sendEncodings||[{}])),e})}function et(e){if(!("object"==typeof e&&e.RTCPeerConnection))return;let t=e.RTCPeerConnection.prototype.createOffer;e.RTCPeerConnection.prototype.createOffer=function(){return this.setParametersPromises&&this.setParametersPromises.length?Promise.all(this.setParametersPromises).then(()=>t.apply(this,arguments)).finally(()=>{this.setParametersPromises=[]}):t.apply(this,arguments)}}function en(e){if(!("object"==typeof e&&e.RTCPeerConnection))return;let t=e.RTCPeerConnection.prototype.createAnswer;e.RTCPeerConnection.prototype.createAnswer=function(){return this.setParametersPromises&&this.setParametersPromises.length?Promise.all(this.setParametersPromises).then(()=>t.apply(this,arguments)).finally(()=>{this.setParametersPromises=[]}):t.apply(this,arguments)}}e(V,"shimOnTrack",()=>H),e(V,"shimPeerConnection",()=>Y),e(V,"shimSenderGetStats",()=>K),e(V,"shimReceiverGetStats",()=>X),e(V,"shimRemoveStream",()=>q),e(V,"shimRTCDataChannel",()=>Q),e(V,"shimAddTransceiver",()=>Z),e(V,"shimGetParameters",()=>ee),e(V,"shimCreateOffer",()=>et),e(V,"shimCreateAnswer",()=>en),e(V,"shimGetUserMedia",()=>G),e(V,"shimGetDisplayMedia",()=>W);var er={};function ei(e){if("object"==typeof e&&e.RTCPeerConnection){if("getLocalStreams"in e.RTCPeerConnection.prototype||(e.RTCPeerConnection.prototype.getLocalStreams=function(){return this._localStreams||(this._localStreams=[]),this._localStreams}),!("addStream"in e.RTCPeerConnection.prototype)){let t=e.RTCPeerConnection.prototype.addTrack;e.RTCPeerConnection.prototype.addStream=function(e){this._localStreams||(this._localStreams=[]),this._localStreams.includes(e)||this._localStreams.push(e),e.getAudioTracks().forEach(n=>t.call(this,n,e)),e.getVideoTracks().forEach(n=>t.call(this,n,e))},e.RTCPeerConnection.prototype.addTrack=function(e,...n){return n&&n.forEach(e=>{this._localStreams?this._localStreams.includes(e)||this._localStreams.push(e):this._localStreams=[e]}),t.apply(this,arguments)}}"removeStream"in e.RTCPeerConnection.prototype||(e.RTCPeerConnection.prototype.removeStream=function(e){this._localStreams||(this._localStreams=[]);let t=this._localStreams.indexOf(e);if(-1===t)return;this._localStreams.splice(t,1);let n=e.getTracks();this.getSenders().forEach(e=>{n.includes(e.track)&&this.removeTrack(e)})})}}function eo(e){if("object"==typeof e&&e.RTCPeerConnection&&("getRemoteStreams"in e.RTCPeerConnection.prototype||(e.RTCPeerConnection.prototype.getRemoteStreams=function(){return this._remoteStreams?this._remoteStreams:[]}),!("onaddstream"in e.RTCPeerConnection.prototype))){Object.defineProperty(e.RTCPeerConnection.prototype,"onaddstream",{get(){return this._onaddstream},set(e){this._onaddstream&&(this.removeEventListener("addstream",this._onaddstream),this.removeEventListener("track",this._onaddstreampoly)),this.addEventListener("addstream",this._onaddstream=e),this.addEventListener("track",this._onaddstreampoly=e=>{e.streams.forEach(e=>{if(this._remoteStreams||(this._remoteStreams=[]),this._remoteStreams.includes(e))return;this._remoteStreams.push(e);let t=new Event("addstream");t.stream=e,this.dispatchEvent(t)})})}});let t=e.RTCPeerConnection.prototype.setRemoteDescription;e.RTCPeerConnection.prototype.setRemoteDescription=function(){let e=this;return this._onaddstreampoly||this.addEventListener("track",this._onaddstreampoly=function(t){t.streams.forEach(t=>{if(e._remoteStreams||(e._remoteStreams=[]),e._remoteStreams.indexOf(t)>=0)return;e._remoteStreams.push(t);let n=new Event("addstream");n.stream=t,e.dispatchEvent(n)})}),t.apply(e,arguments)}}}function es(e){if("object"!=typeof e||!e.RTCPeerConnection)return;let t=e.RTCPeerConnection.prototype,n=t.createOffer,r=t.createAnswer,i=t.setLocalDescription,o=t.setRemoteDescription,s=t.addIceCandidate;t.createOffer=function(e,t){let r=arguments.length>=2?arguments[2]:arguments[0],i=n.apply(this,[r]);return t?(i.then(e,t),Promise.resolve()):i},t.createAnswer=function(e,t){let n=arguments.length>=2?arguments[2]:arguments[0],i=r.apply(this,[n]);return t?(i.then(e,t),Promise.resolve()):i};let a=function(e,t,n){let r=i.apply(this,[e]);return n?(r.then(t,n),Promise.resolve()):r};t.setLocalDescription=a,a=function(e,t,n){let r=o.apply(this,[e]);return n?(r.then(t,n),Promise.resolve()):r},t.setRemoteDescription=a,a=function(e,t,n){let r=s.apply(this,[e]);return n?(r.then(t,n),Promise.resolve()):r},t.addIceCandidate=a}function ea(e){let t=e&&e.navigator;if(t.mediaDevices&&t.mediaDevices.getUserMedia){let e=t.mediaDevices,n=e.getUserMedia.bind(e);t.mediaDevices.getUserMedia=e=>n(ec(e))}!t.getUserMedia&&t.mediaDevices&&t.mediaDevices.getUserMedia&&(t.getUserMedia=(function(e,n,r){t.mediaDevices.getUserMedia(e).then(n,r)}).bind(t))}function ec(e){return e&&void 0!==e.video?Object.assign({},e,{video:function e(t){return g(t)?Object.keys(t).reduce(function(n,r){let i=g(t[r]),o=i?e(t[r]):t[r],s=i&&!Object.keys(o).length;return void 0===o||s?n:Object.assign(n,{[r]:o})},{}):t}(e.video)}):e}function el(e){if(!e.RTCPeerConnection)return;let t=e.RTCPeerConnection;e.RTCPeerConnection=function(e,n){if(e&&e.iceServers){let t=[];for(let n=0;n<e.iceServers.length;n++){let r=e.iceServers[n];void 0===r.urls&&r.url?(m("RTCIceServer.url","RTCIceServer.urls"),(r=JSON.parse(JSON.stringify(r))).urls=r.url,delete r.url,t.push(r)):t.push(e.iceServers[n])}e.iceServers=t}return new t(e,n)},e.RTCPeerConnection.prototype=t.prototype,"generateCertificate"in t&&Object.defineProperty(e.RTCPeerConnection,"generateCertificate",{get:()=>t.generateCertificate})}function ep(e){"object"==typeof e&&e.RTCTrackEvent&&"receiver"in e.RTCTrackEvent.prototype&&!("transceiver"in e.RTCTrackEvent.prototype)&&Object.defineProperty(e.RTCTrackEvent.prototype,"transceiver",{get(){return{receiver:this.receiver}}})}function ed(e){let t=e.RTCPeerConnection.prototype.createOffer;e.RTCPeerConnection.prototype.createOffer=function(e){if(e){void 0!==e.offerToReceiveAudio&&(e.offerToReceiveAudio=!!e.offerToReceiveAudio);let t=this.getTransceivers().find(e=>"audio"===e.receiver.track.kind);!1===e.offerToReceiveAudio&&t?"sendrecv"===t.direction?t.setDirection?t.setDirection("sendonly"):t.direction="sendonly":"recvonly"===t.direction&&(t.setDirection?t.setDirection("inactive"):t.direction="inactive"):!0!==e.offerToReceiveAudio||t||this.addTransceiver("audio",{direction:"recvonly"}),void 0!==e.offerToReceiveVideo&&(e.offerToReceiveVideo=!!e.offerToReceiveVideo);let n=this.getTransceivers().find(e=>"video"===e.receiver.track.kind);!1===e.offerToReceiveVideo&&n?"sendrecv"===n.direction?n.setDirection?n.setDirection("sendonly"):n.direction="sendonly":"recvonly"===n.direction&&(n.setDirection?n.setDirection("inactive"):n.direction="inactive"):!0!==e.offerToReceiveVideo||n||this.addTransceiver("video",{direction:"recvonly"})}return t.apply(this,arguments)}}function eh(e){"object"!=typeof e||e.AudioContext||(e.AudioContext=e.webkitAudioContext)}e(er,"shimLocalStreamsAPI",()=>ei),e(er,"shimRemoteStreamsAPI",()=>eo),e(er,"shimCallbacksAPI",()=>es),e(er,"shimGetUserMedia",()=>ea),e(er,"shimConstraints",()=>ec),e(er,"shimRTCIceServerUrls",()=>el),e(er,"shimTrackEventTransceiver",()=>ep),e(er,"shimCreateOfferLegacy",()=>ed),e(er,"shimAudioContext",()=>eh);var eu={};e(eu,"shimRTCIceCandidate",()=>eg),e(eu,"shimRTCIceCandidateRelayProtocol",()=>ey),e(eu,"shimMaxMessageSize",()=>e_),e(eu,"shimSendThrowTypeError",()=>eC),e(eu,"shimConnectionState",()=>eb),e(eu,"removeExtmapAllowMixed",()=>ev),e(eu,"shimAddIceCandidateNullOrEmpty",()=>ek),e(eu,"shimParameterlessSetLocalDescription",()=>eT);var ef={};let em={};function eg(e){if(!e.RTCIceCandidate||e.RTCIceCandidate&&"foundation"in e.RTCIceCandidate.prototype)return;let n=e.RTCIceCandidate;e.RTCIceCandidate=function(e){if("object"==typeof e&&e.candidate&&0===e.candidate.indexOf("a=")&&((e=JSON.parse(JSON.stringify(e))).candidate=e.candidate.substring(2)),e.candidate&&e.candidate.length){let r=new n(e),i=t(ef).parseCandidate(e.candidate);for(let e in i)e in r||Object.defineProperty(r,e,{value:i[e]});return r.toJSON=function(){return{candidate:r.candidate,sdpMid:r.sdpMid,sdpMLineIndex:r.sdpMLineIndex,usernameFragment:r.usernameFragment}},r}return new n(e)},e.RTCIceCandidate.prototype=n.prototype,d(e,"icecandidate",t=>(t.candidate&&Object.defineProperty(t,"candidate",{value:new e.RTCIceCandidate(t.candidate),writable:"false"}),t))}function ey(e){!e.RTCIceCandidate||e.RTCIceCandidate&&"relayProtocol"in e.RTCIceCandidate.prototype||d(e,"icecandidate",e=>{if(e.candidate){let n=t(ef).parseCandidate(e.candidate.candidate);"relay"===n.type&&(e.candidate.relayProtocol=({0:"tls",1:"tcp",2:"udp"})[n.priority>>24])}return e})}function e_(e,n){if(!e.RTCPeerConnection)return;"sctp"in e.RTCPeerConnection.prototype||Object.defineProperty(e.RTCPeerConnection.prototype,"sctp",{get(){return void 0===this._sctp?null:this._sctp}});let r=function(e){if(!e||!e.sdp)return!1;let n=t(ef).splitSections(e.sdp);return n.shift(),n.some(e=>{let n=t(ef).parseMLine(e);return n&&"application"===n.kind&&-1!==n.protocol.indexOf("SCTP")})},i=function(e){let t=e.sdp.match(/mozilla...THIS_IS_SDPARTA-(\d+)/);if(null===t||t.length<2)return -1;let n=parseInt(t[1],10);return n!=n?-1:n},o=function(e){let t=65536;return"firefox"===n.browser&&(t=n.version<57?-1===e?16384:2147483637:n.version<60?57===n.version?65535:65536:2147483637),t},s=function(e,r){let i=65536;"firefox"===n.browser&&57===n.version&&(i=65535);let o=t(ef).matchPrefix(e.sdp,"a=max-message-size:");return o.length>0?i=parseInt(o[0].substring(19),10):"firefox"===n.browser&&-1!==r&&(i=2147483637),i},a=e.RTCPeerConnection.prototype.setRemoteDescription;e.RTCPeerConnection.prototype.setRemoteDescription=function(){if(this._sctp=null,"chrome"===n.browser&&n.version>=76){let{sdpSemantics:e}=this.getConfiguration();"plan-b"===e&&Object.defineProperty(this,"sctp",{get(){return void 0===this._sctp?null:this._sctp},enumerable:!0,configurable:!0})}if(r(arguments[0])){let e;let t=i(arguments[0]),n=o(t),r=s(arguments[0],t);e=0===n&&0===r?Number.POSITIVE_INFINITY:0===n||0===r?Math.max(n,r):Math.min(n,r);let a={};Object.defineProperty(a,"maxMessageSize",{get:()=>e}),this._sctp=a}return a.apply(this,arguments)}}function eC(e){if(!(e.RTCPeerConnection&&"createDataChannel"in e.RTCPeerConnection.prototype))return;function t(e,t){let n=e.send;e.send=function(){let r=arguments[0],i=r.length||r.size||r.byteLength;if("open"===e.readyState&&t.sctp&&i>t.sctp.maxMessageSize)throw TypeError("Message too large (can send a maximum of "+t.sctp.maxMessageSize+" bytes)");return n.apply(e,arguments)}}let n=e.RTCPeerConnection.prototype.createDataChannel;e.RTCPeerConnection.prototype.createDataChannel=function(){let e=n.apply(this,arguments);return t(e,this),e},d(e,"datachannel",e=>(t(e.channel,e.target),e))}function eb(e){if(!e.RTCPeerConnection||"connectionState"in e.RTCPeerConnection.prototype)return;let t=e.RTCPeerConnection.prototype;Object.defineProperty(t,"connectionState",{get(){return({completed:"connected",checking:"connecting"})[this.iceConnectionState]||this.iceConnectionState},enumerable:!0,configurable:!0}),Object.defineProperty(t,"onconnectionstatechange",{get(){return this._onconnectionstatechange||null},set(e){this._onconnectionstatechange&&(this.removeEventListener("connectionstatechange",this._onconnectionstatechange),delete this._onconnectionstatechange),e&&this.addEventListener("connectionstatechange",this._onconnectionstatechange=e)},enumerable:!0,configurable:!0}),["setLocalDescription","setRemoteDescription"].forEach(e=>{let n=t[e];t[e]=function(){return this._connectionstatechangepoly||(this._connectionstatechangepoly=e=>{let t=e.target;if(t._lastConnectionState!==t.connectionState){t._lastConnectionState=t.connectionState;let n=new Event("connectionstatechange",e);t.dispatchEvent(n)}return e},this.addEventListener("iceconnectionstatechange",this._connectionstatechangepoly)),n.apply(this,arguments)}})}function ev(e,t){if(!e.RTCPeerConnection||"chrome"===t.browser&&t.version>=71||"safari"===t.browser&&t.version>=605)return;let n=e.RTCPeerConnection.prototype.setRemoteDescription;e.RTCPeerConnection.prototype.setRemoteDescription=function(t){if(t&&t.sdp&&-1!==t.sdp.indexOf("\na=extmap-allow-mixed")){let n=t.sdp.split("\n").filter(e=>"a=extmap-allow-mixed"!==e.trim()).join("\n");e.RTCSessionDescription&&t instanceof e.RTCSessionDescription?arguments[0]=new e.RTCSessionDescription({type:t.type,sdp:n}):t.sdp=n}return n.apply(this,arguments)}}function ek(e,t){if(!(e.RTCPeerConnection&&e.RTCPeerConnection.prototype))return;let n=e.RTCPeerConnection.prototype.addIceCandidate;n&&0!==n.length&&(e.RTCPeerConnection.prototype.addIceCandidate=function(){return arguments[0]?("chrome"===t.browser&&t.version<78||"firefox"===t.browser&&t.version<68||"safari"===t.browser)&&arguments[0]&&""===arguments[0].candidate?Promise.resolve():n.apply(this,arguments):(arguments[1]&&arguments[1].apply(null),Promise.resolve())})}function eT(e,t){if(!(e.RTCPeerConnection&&e.RTCPeerConnection.prototype))return;let n=e.RTCPeerConnection.prototype.setLocalDescription;n&&0!==n.length&&(e.RTCPeerConnection.prototype.setLocalDescription=function(){let e=arguments[0]||{};if("object"!=typeof e||e.type&&e.sdp)return n.apply(this,arguments);if(!(e={type:e.type,sdp:e.sdp}).type)switch(this.signalingState){case"stable":case"have-local-offer":case"have-remote-pranswer":e.type="offer";break;default:e.type="answer"}return e.sdp||"offer"!==e.type&&"answer"!==e.type?n.apply(this,[e]):("offer"===e.type?this.createOffer:this.createAnswer).apply(this).then(e=>n.apply(this,[e]))})}em.generateIdentifier=function(){return Math.random().toString(36).substring(2,12)},em.localCName=em.generateIdentifier(),em.splitLines=function(e){return e.trim().split("\n").map(e=>e.trim())},em.splitSections=function(e){return e.split("\nm=").map((e,t)=>(t>0?"m="+e:e).trim()+"\r\n")},em.getDescription=function(e){let t=em.splitSections(e);return t&&t[0]},em.getMediaSections=function(e){let t=em.splitSections(e);return t.shift(),t},em.matchPrefix=function(e,t){return em.splitLines(e).filter(e=>0===e.indexOf(t))},em.parseCandidate=function(e){let t;let n={foundation:(t=0===e.indexOf("a=candidate:")?e.substring(12).split(" "):e.substring(10).split(" "))[0],component:{1:"rtp",2:"rtcp"}[t[1]]||t[1],protocol:t[2].toLowerCase(),priority:parseInt(t[3],10),ip:t[4],address:t[4],port:parseInt(t[5],10),type:t[7]};for(let e=8;e<t.length;e+=2)switch(t[e]){case"raddr":n.relatedAddress=t[e+1];break;case"rport":n.relatedPort=parseInt(t[e+1],10);break;case"tcptype":n.tcpType=t[e+1];break;case"ufrag":n.ufrag=t[e+1],n.usernameFragment=t[e+1];break;default:void 0===n[t[e]]&&(n[t[e]]=t[e+1])}return n},em.writeCandidate=function(e){let t=[];t.push(e.foundation);let n=e.component;"rtp"===n?t.push(1):"rtcp"===n?t.push(2):t.push(n),t.push(e.protocol.toUpperCase()),t.push(e.priority),t.push(e.address||e.ip),t.push(e.port);let r=e.type;return t.push("typ"),t.push(r),"host"!==r&&e.relatedAddress&&e.relatedPort&&(t.push("raddr"),t.push(e.relatedAddress),t.push("rport"),t.push(e.relatedPort)),e.tcpType&&"tcp"===e.protocol.toLowerCase()&&(t.push("tcptype"),t.push(e.tcpType)),(e.usernameFragment||e.ufrag)&&(t.push("ufrag"),t.push(e.usernameFragment||e.ufrag)),"candidate:"+t.join(" ")},em.parseIceOptions=function(e){return e.substring(14).split(" ")},em.parseRtpMap=function(e){let t=e.substring(9).split(" "),n={payloadType:parseInt(t.shift(),10)};return t=t[0].split("/"),n.name=t[0],n.clockRate=parseInt(t[1],10),n.channels=3===t.length?parseInt(t[2],10):1,n.numChannels=n.channels,n},em.writeRtpMap=function(e){let t=e.payloadType;void 0!==e.preferredPayloadType&&(t=e.preferredPayloadType);let n=e.channels||e.numChannels||1;return"a=rtpmap:"+t+" "+e.name+"/"+e.clockRate+(1!==n?"/"+n:"")+"\r\n"},em.parseExtmap=function(e){let t=e.substring(9).split(" ");return{id:parseInt(t[0],10),direction:t[0].indexOf("/")>0?t[0].split("/")[1]:"sendrecv",uri:t[1],attributes:t.slice(2).join(" ")}},em.writeExtmap=function(e){return"a=extmap:"+(e.id||e.preferredId)+(e.direction&&"sendrecv"!==e.direction?"/"+e.direction:"")+" "+e.uri+(e.attributes?" "+e.attributes:"")+"\r\n"},em.parseFmtp=function(e){let t;let n={},r=e.substring(e.indexOf(" ")+1).split(";");for(let e=0;e<r.length;e++)n[(t=r[e].trim().split("="))[0].trim()]=t[1];return n},em.writeFmtp=function(e){let t="",n=e.payloadType;if(void 0!==e.preferredPayloadType&&(n=e.preferredPayloadType),e.parameters&&Object.keys(e.parameters).length){let r=[];Object.keys(e.parameters).forEach(t=>{void 0!==e.parameters[t]?r.push(t+"="+e.parameters[t]):r.push(t)}),t+="a=fmtp:"+n+" "+r.join(";")+"\r\n"}return t},em.parseRtcpFb=function(e){let t=e.substring(e.indexOf(" ")+1).split(" ");return{type:t.shift(),parameter:t.join(" ")}},em.writeRtcpFb=function(e){let t="",n=e.payloadType;return void 0!==e.preferredPayloadType&&(n=e.preferredPayloadType),e.rtcpFeedback&&e.rtcpFeedback.length&&e.rtcpFeedback.forEach(e=>{t+="a=rtcp-fb:"+n+" "+e.type+(e.parameter&&e.parameter.length?" "+e.parameter:"")+"\r\n"}),t},em.parseSsrcMedia=function(e){let t=e.indexOf(" "),n={ssrc:parseInt(e.substring(7,t),10)},r=e.indexOf(":",t);return r>-1?(n.attribute=e.substring(t+1,r),n.value=e.substring(r+1)):n.attribute=e.substring(t+1),n},em.parseSsrcGroup=function(e){let t=e.substring(13).split(" ");return{semantics:t.shift(),ssrcs:t.map(e=>parseInt(e,10))}},em.getMid=function(e){let t=em.matchPrefix(e,"a=mid:")[0];if(t)return t.substring(6)},em.parseFingerprint=function(e){let t=e.substring(14).split(" ");return{algorithm:t[0].toLowerCase(),value:t[1].toUpperCase()}},em.getDtlsParameters=function(e,t){return{role:"auto",fingerprints:em.matchPrefix(e+t,"a=fingerprint:").map(em.parseFingerprint)}},em.writeDtlsParameters=function(e,t){let n="a=setup:"+t+"\r\n";return e.fingerprints.forEach(e=>{n+="a=fingerprint:"+e.algorithm+" "+e.value+"\r\n"}),n},em.parseCryptoLine=function(e){let t=e.substring(9).split(" ");return{tag:parseInt(t[0],10),cryptoSuite:t[1],keyParams:t[2],sessionParams:t.slice(3)}},em.writeCryptoLine=function(e){return"a=crypto:"+e.tag+" "+e.cryptoSuite+" "+("object"==typeof e.keyParams?em.writeCryptoKeyParams(e.keyParams):e.keyParams)+(e.sessionParams?" "+e.sessionParams.join(" "):"")+"\r\n"},em.parseCryptoKeyParams=function(e){if(0!==e.indexOf("inline:"))return null;let t=e.substring(7).split("|");return{keyMethod:"inline",keySalt:t[0],lifeTime:t[1],mkiValue:t[2]?t[2].split(":")[0]:void 0,mkiLength:t[2]?t[2].split(":")[1]:void 0}},em.writeCryptoKeyParams=function(e){return e.keyMethod+":"+e.keySalt+(e.lifeTime?"|"+e.lifeTime:"")+(e.mkiValue&&e.mkiLength?"|"+e.mkiValue+":"+e.mkiLength:"")},em.getCryptoParameters=function(e,t){return em.matchPrefix(e+t,"a=crypto:").map(em.parseCryptoLine)},em.getIceParameters=function(e,t){let n=em.matchPrefix(e+t,"a=ice-ufrag:")[0],r=em.matchPrefix(e+t,"a=ice-pwd:")[0];return n&&r?{usernameFragment:n.substring(12),password:r.substring(10)}:null},em.writeIceParameters=function(e){let t="a=ice-ufrag:"+e.usernameFragment+"\r\na=ice-pwd:"+e.password+"\r\n";return e.iceLite&&(t+="a=ice-lite\r\n"),t},em.parseRtpParameters=function(e){let t={codecs:[],headerExtensions:[],fecMechanisms:[],rtcp:[]},n=em.splitLines(e)[0].split(" ");t.profile=n[2];for(let r=3;r<n.length;r++){let i=n[r],o=em.matchPrefix(e,"a=rtpmap:"+i+" ")[0];if(o){let n=em.parseRtpMap(o),r=em.matchPrefix(e,"a=fmtp:"+i+" ");switch(n.parameters=r.length?em.parseFmtp(r[0]):{},n.rtcpFeedback=em.matchPrefix(e,"a=rtcp-fb:"+i+" ").map(em.parseRtcpFb),t.codecs.push(n),n.name.toUpperCase()){case"RED":case"ULPFEC":t.fecMechanisms.push(n.name.toUpperCase())}}}em.matchPrefix(e,"a=extmap:").forEach(e=>{t.headerExtensions.push(em.parseExtmap(e))});let r=em.matchPrefix(e,"a=rtcp-fb:* ").map(em.parseRtcpFb);return t.codecs.forEach(e=>{r.forEach(t=>{e.rtcpFeedback.find(e=>e.type===t.type&&e.parameter===t.parameter)||e.rtcpFeedback.push(t)})}),t},em.writeRtpDescription=function(e,t){let n="";n+="m="+e+" "+(t.codecs.length>0?"9":"0")+" "+(t.profile||"UDP/TLS/RTP/SAVPF")+" "+t.codecs.map(e=>void 0!==e.preferredPayloadType?e.preferredPayloadType:e.payloadType).join(" ")+"\r\nc=IN IP4 0.0.0.0\r\na=rtcp:9 IN IP4 0.0.0.0\r\n",t.codecs.forEach(e=>{n+=em.writeRtpMap(e)+em.writeFmtp(e)+em.writeRtcpFb(e)});let r=0;return t.codecs.forEach(e=>{e.maxptime>r&&(r=e.maxptime)}),r>0&&(n+="a=maxptime:"+r+"\r\n"),t.headerExtensions&&t.headerExtensions.forEach(e=>{n+=em.writeExtmap(e)}),n},em.parseRtpEncodingParameters=function(e){let t;let n=[],r=em.parseRtpParameters(e),i=-1!==r.fecMechanisms.indexOf("RED"),o=-1!==r.fecMechanisms.indexOf("ULPFEC"),s=em.matchPrefix(e,"a=ssrc:").map(e=>em.parseSsrcMedia(e)).filter(e=>"cname"===e.attribute),a=s.length>0&&s[0].ssrc,c=em.matchPrefix(e,"a=ssrc-group:FID").map(e=>e.substring(17).split(" ").map(e=>parseInt(e,10)));c.length>0&&c[0].length>1&&c[0][0]===a&&(t=c[0][1]),r.codecs.forEach(e=>{if("RTX"===e.name.toUpperCase()&&e.parameters.apt){let r={ssrc:a,codecPayloadType:parseInt(e.parameters.apt,10)};a&&t&&(r.rtx={ssrc:t}),n.push(r),i&&((r=JSON.parse(JSON.stringify(r))).fec={ssrc:a,mechanism:o?"red+ulpfec":"red"},n.push(r))}}),0===n.length&&a&&n.push({ssrc:a});let l=em.matchPrefix(e,"b=");return l.length&&(l=0===l[0].indexOf("b=TIAS:")?parseInt(l[0].substring(7),10):0===l[0].indexOf("b=AS:")?950*parseInt(l[0].substring(5),10)-16e3:void 0,n.forEach(e=>{e.maxBitrate=l})),n},em.parseRtcpParameters=function(e){let t={},n=em.matchPrefix(e,"a=ssrc:").map(e=>em.parseSsrcMedia(e)).filter(e=>"cname"===e.attribute)[0];n&&(t.cname=n.value,t.ssrc=n.ssrc);let r=em.matchPrefix(e,"a=rtcp-rsize");t.reducedSize=r.length>0,t.compound=0===r.length;let i=em.matchPrefix(e,"a=rtcp-mux");return t.mux=i.length>0,t},em.writeRtcpParameters=function(e){let t="";return e.reducedSize&&(t+="a=rtcp-rsize\r\n"),e.mux&&(t+="a=rtcp-mux\r\n"),void 0!==e.ssrc&&e.cname&&(t+="a=ssrc:"+e.ssrc+" cname:"+e.cname+"\r\n"),t},em.parseMsid=function(e){let t;let n=em.matchPrefix(e,"a=msid:");if(1===n.length)return{stream:(t=n[0].substring(7).split(" "))[0],track:t[1]};let r=em.matchPrefix(e,"a=ssrc:").map(e=>em.parseSsrcMedia(e)).filter(e=>"msid"===e.attribute);if(r.length>0)return{stream:(t=r[0].value.split(" "))[0],track:t[1]}},em.parseSctpDescription=function(e){let t;let n=em.parseMLine(e),r=em.matchPrefix(e,"a=max-message-size:");r.length>0&&(t=parseInt(r[0].substring(19),10)),isNaN(t)&&(t=65536);let i=em.matchPrefix(e,"a=sctp-port:");if(i.length>0)return{port:parseInt(i[0].substring(12),10),protocol:n.fmt,maxMessageSize:t};let o=em.matchPrefix(e,"a=sctpmap:");if(o.length>0){let e=o[0].substring(10).split(" ");return{port:parseInt(e[0],10),protocol:e[1],maxMessageSize:t}}},em.writeSctpDescription=function(e,t){let n=[];return n="DTLS/SCTP"!==e.protocol?["m="+e.kind+" 9 "+e.protocol+" "+t.protocol+"\r\n","c=IN IP4 0.0.0.0\r\n","a=sctp-port:"+t.port+"\r\n"]:["m="+e.kind+" 9 "+e.protocol+" "+t.port+"\r\n","c=IN IP4 0.0.0.0\r\n","a=sctpmap:"+t.port+" "+t.protocol+" 65535\r\n"],void 0!==t.maxMessageSize&&n.push("a=max-message-size:"+t.maxMessageSize+"\r\n"),n.join("")},em.generateSessionId=function(){return Math.random().toString().substr(2,22)},em.writeSessionBoilerplate=function(e,t,n){return"v=0\r\no="+(n||"thisisadapterortc")+" "+(e||em.generateSessionId())+" "+(void 0!==t?t:2)+" IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\n"},em.getDirection=function(e,t){let n=em.splitLines(e);for(let e=0;e<n.length;e++)switch(n[e]){case"a=sendrecv":case"a=sendonly":case"a=recvonly":case"a=inactive":return n[e].substring(2)}return t?em.getDirection(t):"sendrecv"},em.getKind=function(e){return em.splitLines(e)[0].split(" ")[0].substring(2)},em.isRejected=function(e){return"0"===e.split(" ",2)[1]},em.parseMLine=function(e){let t=em.splitLines(e)[0].substring(2).split(" ");return{kind:t[0],port:parseInt(t[1],10),protocol:t[2],fmt:t.slice(3).join(" ")}},em.parseOLine=function(e){let t=em.matchPrefix(e,"o=")[0].substring(2).split(" ");return{username:t[0],sessionId:t[1],sessionVersion:parseInt(t[2],10),netType:t[3],addressType:t[4],address:t[5]}},em.isValidSDP=function(e){if("string"!=typeof e||0===e.length)return!1;let t=em.splitLines(e);for(let e=0;e<t.length;e++)if(t[e].length<2||"="!==t[e].charAt(1))return!1;return!0},ef=em;let eS=function({window:e}={},t={shimChrome:!0,shimFirefox:!0,shimSafari:!0}){let n=function(e){let t={browser:null,version:null};if(void 0===e||!e.navigator||!e.navigator.userAgent)return t.browser="Not a browser.",t;let{navigator:n}=e;if(n.userAgentData&&n.userAgentData.brands){let e=n.userAgentData.brands.find(e=>"Chromium"===e.brand);if(e)return{browser:"chrome",version:parseInt(e.version,10)}}return n.mozGetUserMedia?(t.browser="firefox",t.version=p(n.userAgent,/Firefox\/(\d+)\./,1)):n.webkitGetUserMedia||!1===e.isSecureContext&&e.webkitRTCPeerConnection?(t.browser="chrome",t.version=p(n.userAgent,/Chrom(e|ium)\/(\d+)\./,2)):e.RTCPeerConnection&&n.userAgent.match(/AppleWebKit\/(\d+)\./)?(t.browser="safari",t.version=p(n.userAgent,/AppleWebKit\/(\d+)\./,1),t.supportsUnifiedPlan=e.RTCRtpTransceiver&&"currentDirection"in e.RTCRtpTransceiver.prototype):t.browser="Not a supported browser.",t}(e),r={browserDetails:n,commonShim:eu,extractVersion:p,disableLog:h,disableWarnings:u,sdp:ef};switch(n.browser){case"chrome":if(!j||!j.shimPeerConnection||!t.shimChrome){f("Chrome shim is not included in this adapter release.");break}if(null===n.version){f("Chrome shim can not determine version, not shimming.");break}f("adapter.js shimming chrome."),r.browserShim=j,ek(e,n),eT(e,n),j.shimGetUserMedia(e,n),j.shimMediaStream(e,n),j.shimPeerConnection(e,n),j.shimOnTrack(e,n),j.shimAddTrackRemoveTrack(e,n),j.shimGetSendersWithDtmf(e,n),j.shimSenderReceiverGetStats(e,n),j.fixNegotiationNeeded(e,n),eg(e,n),ey(e,n),eb(e,n),e_(e,n),eC(e,n),ev(e,n);break;case"firefox":if(!V||!V.shimPeerConnection||!t.shimFirefox){f("Firefox shim is not included in this adapter release.");break}f("adapter.js shimming firefox."),r.browserShim=V,ek(e,n),eT(e,n),V.shimGetUserMedia(e,n),V.shimPeerConnection(e,n),V.shimOnTrack(e,n),V.shimRemoveStream(e,n),V.shimSenderGetStats(e,n),V.shimReceiverGetStats(e,n),V.shimRTCDataChannel(e,n),V.shimAddTransceiver(e,n),V.shimGetParameters(e,n),V.shimCreateOffer(e,n),V.shimCreateAnswer(e,n),eg(e,n),eb(e,n),e_(e,n),eC(e,n);break;case"safari":if(!er||!t.shimSafari){f("Safari shim is not included in this adapter release.");break}f("adapter.js shimming safari."),r.browserShim=er,ek(e,n),eT(e,n),er.shimRTCIceServerUrls(e,n),er.shimCreateOfferLegacy(e,n),er.shimCallbacksAPI(e,n),er.shimLocalStreamsAPI(e,n),er.shimRemoteStreamsAPI(e,n),er.shimTrackEventTransceiver(e,n),er.shimGetUserMedia(e,n),er.shimAudioContext(e,n),eg(e,n),ey(e,n),e_(e,n),eC(e,n),ev(e,n);break;default:f("Unsupported browser!")}return r}({window:"undefined"==typeof window?void 0:window}),eR=eS.default||eS,eP=new class{isWebRTCSupported(){return"undefined"!=typeof RTCPeerConnection}isBrowserSupported(){let e=this.getBrowser(),t=this.getVersion();return!!this.supportedBrowsers.includes(e)&&("chrome"===e?t>=this.minChromeVersion:"firefox"===e?t>=this.minFirefoxVersion:"safari"===e&&!this.isIOS&&t>=this.minSafariVersion)}getBrowser(){return eR.browserDetails.browser}getVersion(){return eR.browserDetails.version||0}isUnifiedPlanSupported(){let e;let t=this.getBrowser(),n=eR.browserDetails.version||0;if("chrome"===t&&n<this.minChromeVersion)return!1;if("firefox"===t&&n>=this.minFirefoxVersion)return!0;if(!window.RTCRtpTransceiver||!("currentDirection"in RTCRtpTransceiver.prototype))return!1;let r=!1;try{(e=new RTCPeerConnection).addTransceiver("audio"),r=!0}catch(e){}finally{e&&e.close()}return r}toString(){return`Supports:
     browser:${this.getBrowser()}
@@ -5284,6 +5284,227 @@ SEASON.use({
   window.kcItemIcon = id => was(id) || (D[id] ? D[id]() : '');
   window.KC_ITEM_ICON_IDS = (window.KC_ITEM_ICON_IDS || []).concat(Object.keys(D).filter(k => !(window.KC_ITEM_ICON_IDS || []).includes(k)));
   window.KC_XMAS_ICONS = D;   // the picture tests read these
+})();
+/* ================= Prize outfits (Demi, 28 Nov 2026: "make it so its a reward for getting the firefighting sticker") =================
+   New Boutique pieces that are never sold: a kitty gets them in a gift box when she earns a sticker (prizes.js decides which).
+   Standalone plug-in like christmas-costumes.js: loads right after item-icons-xmas.js, copies the few helpers it needs, edits no other file.
+     Chef apron (the Chef sticker)               Fisherman hat and vest (Master Fisherman)       Royal crown and cape in the color of each sticker group (every sticker of a group)
+     Robin Hood cap (Robin Hood books)          Roller coaster cap (Ride star)                   Ice cream headband (three 3-star games in a row at the ice cream shop)
+     Safari hat and vest (Zoo keeper)           Friendship bracelet (Friendship sticker; earring slot, wraps both front paws)
+     Bowling shirt (Master bowler)              Red, green, mint and indigo princess cone hats   (the four older cone hats keep their pink, lilac, blue and gold)
+   Shapes only, no dotted detail. The drawn Boutique stickers are at the bottom of this file (kcItemIcon is wrapped, so the cat thread's own drawing would win).
+   `window.KC_PRIZE_NEW` lists the new ids: computer kitties in the town never wear them (buildCat is wrapped the way christmas-costumes.js does it). */
+(function () {
+  if (typeof OUT === 'undefined' || !window.KC_XMAS || !window.kcItemIcon || !window.kcSuitAt) return;
+  const T = THREE, X = window.KC_XMAS, SK = X.SK, tilted = X.tilted, surf = X.surf, sweep = X.sweep;
+  const C = c => new T.Color(c), mixc = (a, b, k) => a.clone().lerp(b, Math.min(1, Math.max(0, k)));
+  const lit = (c, o) => new T.MeshLambertMaterial(Object.assign({ color: c, emissive: 0x16130f, side: T.DoubleSide }, o || {}));
+  const add = (g, ...o) => o.forEach(m => m && g.add(m));
+  const ball = (r, c, x, y, z, sx = 1, sy = 1, sz = 1, o) => { const m = new T.Mesh(new T.SphereGeometry(1, 20, 14), lit(c, o)); m.position.set(x, y, z); m.scale.set(r * sx, r * sy, r * sz); return m; };
+  const blk = (c, x, y, z, w, h, d) => { const m = new T.Mesh(new T.BoxGeometry(w, h, d), lit(c)); m.position.set(x, y, z); return m; };
+  const cyl = (c, r0, r1, h, x, y, z, open) => { const m = new T.Mesh(new T.CylinderGeometry(r1, r0, h, 24, 1, !!open), lit(c)); m.position.set(x, y, z); return m; };
+  const cone = (c, r, h, x, y, z, rx, ry, rz) => { const m = new T.Mesh(new T.ConeGeometry(r, h, 16), lit(c)); m.position.set(x, y, z); m.rotation.set(rx || 0, ry || 0, rz || 0); return m; };
+  const tor = (c, r, tube, x, y, z, rx, ry, rz, arc) => { const m = new T.Mesh(new T.TorusGeometry(r, tube, 8, 28, arc || Math.PI * 2), lit(c)); m.position.set(x, y, z); m.rotation.set(rx || 0, ry || 0, rz || 0); return m; };
+  const tube3 = (pts, r, col) => new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p => new T.Vector3(p[0], p[1], p[2]))), Math.max(10, Math.min(144, (pts.length - 1) * 2)), r, 6, false), lit(col));
+  const shade = (c, k) => '#' + new T.Color(c).multiplyScalar(k).getHexString();
+  const sp3 = (th, a, k = 1) => (k *= window.KC_HAIR ? 1.1 : 1, [SK.x * k * Math.sin(th) * Math.sin(a), SK.y * k * Math.cos(th) - .01, SK.z * k * Math.sin(th) * Math.cos(a)]);
+  const ringPts = (th, a0, a1, k, n) => { const r = []; for (let i = 0; i <= n; i++) r.push(sp3(th, a0 + (a1 - a0) * i / n, k)); return r; };   // outfits2.js's version (KC_XMAS.ringPts has other arguments)
+  const shell = (col, th, o) => { const m = new T.Mesh(new T.SphereGeometry(1, 32, 18, 0, Math.PI * 2, 0, th), lit(col, o)); m.scale.set(SK.x, SK.y, SK.z); m.position.y = -.01; return m; };
+  const hband = (t, col, th, rad, k = 1.012) => add(t, tube3(ringPts(th, -Math.PI, Math.PI, k, 28), rad, col));
+  const bandT = (F, z0, z1, grow, fn, mask) => { const k = window.kcSuitAt(F, z0, z1, grow, 1); return surf(k.rows, 40, k.at, fn && ((u, v, p) => fn(k.w(u), v, p)), mask); };
+  const surfY = (F, x, z) => { const t = Math.max(-.98, Math.min(.98, z / F.L)), rx = F.rx(t), ry = F.ry(t), k = Math.sqrt(Math.max(0, 1 - Math.pow(Math.min(.98, Math.abs(x) / Math.max(.05, rx)), 2))); return F.cy + ry * k; };
+  const ring = (F, z, grow, col, rad) => { const pts = [], t = z / F.L; for (let i = 0; i <= 32; i++) { const a = i / 32 * Math.PI * 2; pts.push([Math.sin(a) * (F.rx(t) + grow), F.cy + Math.cos(a) * (F.ry(t) + grow), z]); } return tube3(pts, rad, col); };
+  const flat = (shape, col, x, y, z, ry) => { const m = new T.Mesh(new T.ShapeGeometry(shape), lit(col)); m.position.set(x, y, z); m.rotation.y = ry || 0; return m; };
+
+  /* ---------- hats ---------- */
+  // A cap's bill or peak (Demi, 28 Nov, "lid of this hat needs fixing"): a thin curved plate that grows out of the dome's own rim, follows the head's roundness, droops a little and has a round outline,
+  // so it is never a flat slab laid across the hat. th = the rim's angle from the top of the dome, half = how far round the front it reaches (radians), len = how far it sticks out, shape(u) = outline from 1 in the middle to 0 at the ends.
+  const bill = (col, th, half, len, shape, droop, thick) => {
+    const nu = 26, nv = 6, P = [], I = [], at = (u, v, under) => { const a = half * u, q = sp3(th, a, 1.012), L = len * shape(u), d = [Math.sin(a), 0, Math.cos(a)], o = v * L - .03;   // starts .03 inside the rim, so the join is hidden
+      return [q[0] + d[0] * o, q[1] - droop * L * v * v - (under ? thick : 0), q[2] + d[2] * o]; };
+    for (let w = 0; w < 2; w++) for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) P.push(...at(i / nu * 2 - 1, j / nv, w));
+    const id = (w, i, j) => w * (nu + 1) * (nv + 1) + j * (nu + 1) + i;
+    for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { I.push(id(0, i, j), id(0, i, j + 1), id(0, i + 1, j), id(0, i + 1, j), id(0, i, j + 1), id(0, i + 1, j + 1)); I.push(id(1, i, j), id(1, i + 1, j), id(1, i, j + 1), id(1, i + 1, j), id(1, i + 1, j + 1), id(1, i, j + 1)); }
+    for (let i = 0; i < nu; i++) I.push(id(0, i, nv), id(1, i, nv), id(0, i + 1, nv), id(0, i + 1, nv), id(1, i, nv), id(1, i + 1, nv));   // the rounded edge
+    const gm = new T.BufferGeometry(); gm.setAttribute('position', new T.Float32BufferAttribute(P, 3)); gm.setIndex(I); gm.computeVertexNormals();
+    return new T.Mesh(gm, lit(col));
+  };
+
+  // Fisherman hat: a soft tan bucket hat with a drooping brim, a green band and two lures hooked on it
+  const fishHat = { id: 'fishhat', name: 'Fisherman hat', price: 50, b: g => { const t = tilted(g), TAN = '#d3bd7c';
+    add(t, shell(TAN, 1.22), hband(t, '#4f7a46', 1.2, .026, 1.012));
+    const br = new T.Mesh(new T.CylinderGeometry(.45, .62, .1, 36, 1, true), lit('#c4ad68')); br.scale.set(1, 1, .9); br.position.set(0, .085, -.01); add(t, br);
+    add(t, tor('#b79e56', .55, .012, 0, .045, -.01, Math.PI / 2, 0, 0).clone ? (() => { const r = tor('#b79e56', .6, .012, 0, .038, -.01, Math.PI / 2, 0, 0); r.scale.set(1, .9, 1); return r; })() : null);
+    // two lures on the band: a little red-and-white fish with a gold hook, and a blue one
+    [[.34, .19, .14, '#e2483d', 0], [-.3, .185, .22, '#3f9bff', Math.PI]].forEach(([x, y, z, col, rot]) => { const L = new T.Group(); L.position.set(x, y, z); L.rotation.y = Math.atan2(x, z) + rot * 0;
+      add(L, ball(.045, col, 0, 0, 0, 1.55, .9, .8), ball(.02, '#ffffff', .03, .01, .03), cone(col, .03, .06, -.075, 0, 0, 0, 0, Math.PI / 2), tor('#d9b23a', .02, .006, 0, -.045, 0, 0, 0, 0, Math.PI * 1.4)); t.add(L); });
+  } };
+  // Roller coaster cap: a bright blue cap with a red brim and a gold loop-the-loop track on the front
+  const coasterCap = { id: 'coastercap', name: 'Roller coaster cap', price: 50, b: g => { const t = tilted(g);
+    add(t, shell('#2f8fe8', 1.2), tube3(ringPts(1.2, -Math.PI, Math.PI, 1.004, 40), .008, '#1d62b0'));
+    add(t, bill('#e2483d', 1.2, .85, .17, u => Math.sqrt(Math.max(0, 1 - u * u)), .45, .02), ball(.03, '#ffd84a', 0, .365, 0));
+    // the loop on the front panel: a gold ring on a short gold rail, a little red car at the bottom
+    const E = new T.Group(); E.position.set(0, .22, sp3(.95, 0, 1.02)[2]); E.rotation.x = -.2; t.add(E);
+    add(E, tor('#ffd84a', .075, .017, 0, .06, 0), blk('#ffd84a', 0, -.02, 0, .26, .022, .016), ball(.026, '#e2483d', .07, -.0, .01, 1.5, 1, .8), blk('#8a5a24', -.095, -.045, 0, .016, .05, .014), blk('#8a5a24', .095, -.045, 0, .016, .05, .014));
+  } };
+  // Robin Hood cap: a soft green cap with a pointed peak in front and a long red feather curling up from the side
+  const robinCap = { id: 'robincap', name: 'Robin Hood cap', price: 50, b: g => { const t = tilted(g), GR = '#3d8f4a';
+    add(t, shell(GR, 1.3), hband(t, '#2c6b38', 1.3, .024, 1.012));
+    // the peak: a soft pointed flap that grows out of the cap's rim and folds down over the brow, with a round tip
+    add(t, bill(GR, 1.3, .62, .15, u => 1 - Math.pow(Math.abs(u), 1.6), .5, .02));
+    const fe = sweep([[.34, .2, 0], [.44, .36, -.06], [.46, .55, -.18], [.36, .7, -.34], [.22, .76, -.5]], u => .05 * Math.sin(Math.PI * Math.min(1, u * 1.15)) + .012, () => .008, (u, a) => Math.abs(Math.cos(a)) > .94 ? C('#fff1d0') : mixc(C('#e2483d'), C('#b32a2a'), u * .8), 24, 10);
+    add(t, fe, ball(.03, '#f2c14e', .34, .2, 0));
+  } };
+  // Birthday crown: a pink paper party crown with a zigzag top in party colors, round tips, confetti dots and a gold star in front
+  const bdayCrown = { id: 'bdaycrown', name: 'Birthday crown', price: 40, b: g => { const t = tilted(g), CL = ['#ffd84a', '#6fd0ff', '#ff8fb8', '#a8e8cf', '#c9a2ff'];
+    add(t, cyl('#ff8fb8', .255, .27, .1, 0, .3, -.02, true), tor('#e8689a', .262, .012, 0, .252, -.02, Math.PI / 2, 0, 0), tor('#e8689a', .266, .012, 0, .348, -.02, Math.PI / 2, 0, 0));
+    for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2 + .2, x = Math.sin(a) * .262, z = -.02 + Math.cos(a) * .262; add(t, cone(CL[i % 5], .062, .17, x, .435, z, 0, 0, 0), ball(.026, CL[(i + 2) % 5], x, .535, z)); add(t, ball(.012, '#ffffff', Math.sin(a + .45) * .268, .3, -.02 + Math.cos(a + .45) * .268)); }
+    [[.6, .27], [1.5, .29], [-.7, .28], [2.4, .31]].forEach(([a, y], i) => add(t, ball(.011, CL[i % 5], Math.sin(a) * .27, y, -.02 + Math.cos(a) * .27)));
+    const st = new T.Shape(); for (let i = 0; i < 10; i++) { const an = Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? .02 : .05; i ? st.lineTo(Math.cos(an) * rr, Math.sin(an) * rr) : st.moveTo(Math.cos(an) * rr, Math.sin(an) * rr); }
+    const sm = new T.Mesh(new T.ShapeGeometry(st), lit('#f2c14e')); sm.position.set(0, .3, .252); add(t, sm);
+  } };
+  // Royal crown: a gold band with five points, a gem on the front, two gold arches over a velvet cushion in the color of its sticker group
+  const crownOf = (id, name, col) => ({ id, name, price: 60, b: g => { const t = tilted(g), GD = '#f2c14e', GD2 = '#d9a82a';
+    add(t, cyl(GD, .245, .26, .1, 0, .31, -.02, true), tor(GD2, .252, .014, 0, .265, -.02, Math.PI / 2, 0, 0), tor(GD2, .26, .014, 0, .355, -.02, Math.PI / 2, 0, 0));
+    for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2 + Math.PI / 5; add(t, cone(GD, .05, .15, Math.sin(a) * .25, .43, -.02 + Math.cos(a) * .25), ball(.032, col, Math.sin(a) * .25, .515, -.02 + Math.cos(a) * .25)); }
+    add(t, ball(.2, shade(col, .8), 0, .37, -.02, 1, .6, 1));
+    [0, Math.PI / 2].forEach(r => { const arc = tor(GD, .23, .013, 0, .36, -.02, 0, r, 0, Math.PI); add(t, arc); });
+    add(t, ball(.034, col, 0, .6, -.02), ball(.052, col, 0, .31, .235, 1, 1.1, .5), tor(GD2, .052, .01, 0, .31, .24, 0, 0, 0));
+  } });
+  // princess cone hats: the older pink hat in new colors (cone, trim, veil); a color on the old hat is swapped one by one, so the shape stays the cat thread's own
+  const henninVar = (id, name, from, to) => ({ id, name, price: 45, b: (g, B) => { const base = OUT_BY_ID['hennin-pink']; if (!base) return; const n0 = g.children.length; base.b(g, B);
+    for (let i = n0; i < g.children.length; i++) g.children[i].traverse(m => { const mt = m.material; if (!mt || !mt.color) return; const k = '#' + mt.color.getHexString(), j = from.indexOf(k); if (j >= 0) mt.color.set(to[j]); }); } });
+  const HEN0 = ['#f59ac8', '#ffd84a', '#ffd9ee'];
+  const hennins = [henninVar('hennin-red', 'Red princess cone hat', HEN0, ['#e0463f', '#fff6e0', '#ffd6d2']), henninVar('hennin-green', 'Green princess cone hat', HEN0, ['#4fae5f', '#ffd84a', '#d9f4dc']),
+    henninVar('hennin-mint', 'Mint princess cone hat', HEN0, ['#6fd0bc', '#ffffff', '#d8f7ef']), henninVar('hennin-indigo', 'Indigo princess cone hat', HEN0, ['#4a56c8', '#f2c14e', '#d8dcff'])];
+
+  // Safari hat (Zoo keeper, Demi 28 Nov: "safari hat and vest"): a khaki pith helmet, a tall rounded dome, a wide brim that slopes down all the way round, a brown band, a ridge over the top, two little air holes and a knob
+  const safariHat = { id: 'safarihat', name: 'Safari hat', price: 60, b: g => { const t = tilted(g), KH = '#dac88f', BR = '#7b5a35', top = SK.y - .01;
+    add(t, shell(KH, 1.32), hband(t, BR, 1.16, .03, 1.012), hband(t, '#c4ad68', 1.04, .012, 1.012));
+    const br = new T.Mesh(new T.CylinderGeometry(.46, .67, .075, 40, 1, true), lit('#cdb877')); br.scale.set(1, 1, .93); br.position.set(0, .05, -.01); add(t, br);
+    const rm = tor('#b79e56', .668, .014, 0, .0125, -.01, Math.PI / 2, 0, 0); rm.scale.set(1, .93, 1); add(t, rm);
+    const rg = []; for (let i = -9; i <= 9; i++) rg.push(sp3(i / 9 * 1.25, 0, 1.016)); add(t, tube3(rg, .012, '#c4ad68'));
+    [-1, 1].forEach(sd => { const q = sp3(.82, sd * Math.PI / 2, 1.012); add(t, ball(.02, '#5a4226', q[0], q[1], q[2], .5, 1, 1)); });
+    add(t, ball(.032, BR, 0, top + .008, 0, 1, .8, 1));
+  } };
+
+  // Friendship bracelet (Demi, 28 Nov: "you and your friend should get friendship bracelets for the friends sticker"): a woven band of slanted stripes round the wrist of each front paw, a little knot on the outside and two loose strands.
+  // It sits in the earring slot (the jewelry tab); the slot hands the body over, whose legs are what it wraps. Every kitty who earns the sticker gets the same one, so friends wear matching bracelets.
+  const friendBand = { id: 'friendband', name: 'Friendship bracelet', price: 30, b: (h, B) => { const CL = ['#ff7ab8', '#ffd84a', '#6fd0bc', '#a98aff'];
+    (B.userData.legs || []).slice(0, 2).forEach(lg => { const pw = lg.userData.paw; if (!pw) return; const R = .066 * pw.wk + .014, y0 = pw.y + .105, hh = .075, zc = pw.z * .2, out = lg.position.x < 0 ? -1 : 1;
+      add(lg, surf(4, 28, (u, v) => { const a = v * Math.PI * 2, r = R + .008 * Math.sin(u * Math.PI); return [Math.cos(a) * r, y0 + (u - .5) * hh, zc + Math.sin(a) * r]; }, (u, v) => C(CL[Math.floor(v * 14 + u * 3) % 4])));
+      add(lg, tor('#ffd84a', R + .002, .0035, 0, y0 + hh / 2, zc, Math.PI / 2, 0, 0), tor('#ffd84a', R + .002, .0035, 0, y0 - hh / 2, zc, Math.PI / 2, 0, 0));
+      add(lg, ball(.022, '#ff7ab8', out * (R + .01), y0, zc, 1, 1.1, 1), tube3([[out * (R + .008), y0 - .005, zc], [out * (R + .02), y0 - .05, zc + .004], [out * (R + .026), y0 - .1, zc + .006]], .005, '#6fd0bc'), tube3([[out * (R + .008), y0 - .005, zc], [out * (R + .004), y0 - .045, zc - .012], [out * (R + .006), y0 - .085, zc - .016]], .005, '#ffd84a')); });
+  } };
+
+  /* ---------- back pieces ---------- */
+  // Royal cape: the superhero cape's shape (a billowing dome over the back), in the group's color with a gold hem, a gold clasp and a gem
+  const capeOf = (id, name, col) => ({ id, name, price: 60, b: (a, _) => { const B = a.parent || _, F = B.userData.fit, z0 = .2, sm = x => x * x * (3 - 2 * x), c1 = col, c2 = shade(col, .72), trim = '#f2c14e';
+    const at = (u, v) => { const z = z0 - u * (F.L + z0), t = Math.max(-1, Math.min(.98, z / F.L)), A = 1.55 + 1.1 * sm(u), an = (v - .5) * 2 * A, m = (.05 + .1 * u * u) * (.6 + .4 * Math.sqrt(Math.max(0, 1 - t * t))) + .02 * Math.sin(v * Math.PI * 6) * u;
+      return [Math.sin(an) * (F.rx(t) + m), Math.cos(an) * (F.ry(t) + m) - .05 * sm(u) * Math.abs(Math.sin(an)), z]; };
+    const UJ = .8, zj = at(UJ, .5)[2], zp = -F.L - .07, dd = zj - zp, R0 = at(UJ, .5)[1], sl = (R0 - at(UJ + .02, .5)[1]) / (.02 * (F.L + z0)), cf = Math.max(.05, Math.min(.9, sl * dd / (R0 - sl * dd))), f1 = Math.acos(cf), Az = dd / (1 - cf), K = 1 / Math.sin(f1);
+    add(B, surf(30, 40, (u, v) => { if (u <= UJ) { const q = at(u, v); return [q[0], F.cy + q[1], q[2]]; } const f = (1 - u) / (1 - UJ) * f1, k = Math.sin(f) * K, q = at(UJ, v); return [q[0] * k, F.cy + q[1] * k, zp + Az * (1 - Math.cos(f))]; },
+      (u, v) => Math.abs(v - .5) > .47 ? C(trim) : u < .06 ? C('#fff8ea') : mixc(C(c1), C(c2), u * .55 + Math.abs(v - .5) * .5)));
+    add(B, tor(trim, .2, .03, 0, F.cy + F.ry(.5) * .6, .22, Math.PI / 2 - .5, 0, 0), ball(.05, col, 0, F.cy + F.ry(.5) * .5 - .08, .3, 1, 1.1, .6), tor(trim, .052, .01, 0, F.cy + F.ry(.5) * .5 - .08, .31));
+  } });
+  // Ice cream headband (Demi, 28 Nov: "have it be an icecream cone headband with 3 scoops of icecream on it"): a pink band over the top of her head from ear to ear, with a waffle cone standing on it and three scoops, a drip skirt on each and a cherry
+  const iceBand = { id: 'iceband', name: 'Ice cream headband', price: 50, b: g => { const t = tilted(g), WF = '#e0a85a', WF2 = '#b87a30', H = .15, R = .085, top = SK.y * 1.02 - .01;
+    const pts = []; for (let i = -14; i <= 14; i++) { const th = Math.abs(i) / 14 * 1.05, a = (i < 0 ? -1 : 1) * (Math.PI / 2 - .55), q = sp3(th, a, 1.03); pts.push(q); }
+    add(t, tube3(pts, .02, '#ff8fb8'));
+    const G = new T.Group(); G.position.set(0, top - .012, .02); t.add(G);
+    add(G, cone(WF, R, H, 0, H / 2, 0, Math.PI, 0, 0));
+    [.3, .55, .8].forEach(k => add(G, tor(WF2, R * k, .005, 0, H * k, 0, Math.PI / 2, 0, 0)));
+    for (let i = 0; i < 8; i++) { const an = i / 8 * Math.PI * 2, r1 = R * .96; add(G, tube3([[0, .005, 0], [Math.sin(an) * r1 * .5, H * .5, Math.cos(an) * r1 * .5], [Math.sin(an) * r1, H * .98, Math.cos(an) * r1]], .004, WF2)); }
+    add(G, tor('#c98a3e', R * 1.02, .016, 0, H, 0, Math.PI / 2, 0, 0));
+    [['#ff9ccb', '#ff7fb8', .092, 0], ['#a8e8cf', '#7fd6b4', .086, .105], ['#fff0b8', '#f2d77a', .08, .2]].forEach(([c, d, r, y]) => add(G, ball(r, c, 0, H + .04 + y, 0, 1, .92, 1), tor(d, r * .92, .02, 0, H + .02 + y, 0, Math.PI / 2, 0, 0)));
+    add(G, ball(.03, '#d8283e', 0, H + .275, 0), tube3([[0, H + .29, 0], [.01, H + .335, -.01], [.04, H + .35, -.03]], .005, '#4a7a34'));
+  } };
+
+  /* ---------- body pieces ---------- */
+  // Chef apron: a red and white checked apron over her chest and sides with a red hem, two pockets and a tie round the middle
+  const chefApron = { id: 'chefapron', name: 'Chef apron', price: 60, b: (h, B) => { const F = B.userData.fit, cut = p => p[1] > F.cy + F.ry(Math.max(-1, Math.min(1, p[2] / F.L))) * .38, RD = '#d9373a', PK = '#f4a9a9';
+    add(B, bandT(F, -.16, F.L * .97, .045, (u, v) => { if (u < .07) return C(RD); const a = Math.floor(u * 16) % 2, b2 = Math.floor(v * 30) % 2; return C(a && b2 ? RD : a || b2 ? PK : '#fffdf8'); }, cut));
+    add(B, bandT(F, -.2, -.12, .055, () => C(RD)), bandT(F, F.L * .9, F.L * .97, .055, () => C('#ffffff')));
+    [-1, 1].forEach(sd => add(B, blk('#fffdf8', sd * (F.rx(.1) + .06), F.cy - F.ry(.1) * .2, .12, .02, .13, .17), blk(RD, sd * (F.rx(.1) + .068), F.cy - F.ry(.1) * .2 + .05, .12, .01, .018, .17)));
+    // the tie: a small bow on the rump
+    add(B, ball(.05, RD, -.07, F.cy + F.ry(-.3) + .05, -.22, 1.3, .7, .8), ball(.05, RD, .07, F.cy + F.ry(-.3) + .05, -.22, 1.3, .7, .8), ball(.035, '#a82226', 0, F.cy + F.ry(-.3) + .055, -.22));
+  } };
+  // Fisherman vest: a tan vest with an olive hem and collar, big flap pockets on each side and a fish hook pinned on the chest
+  const fishVest = { id: 'fishvest', name: 'Fisherman vest', price: 60, b: (h, B) => { const F = B.userData.fit, TAN = '#d6c186', OL = '#5e7a47';
+    add(B, bandT(F, -.14, F.L * .97, .04, (u, v) => u < .07 ? C(OL) : Math.abs(v - .25) < .035 ? C(OL) : C(TAN)));
+    add(B, bandT(F, F.L * .9, F.L * .97, .05, () => C(OL)));
+    [-1, 1].forEach(sd => [[.18, .06], [-.06, .02]].forEach(([z, dy]) => add(B, blk('#b89d5c', sd * (F.rx(z / F.L) + .05), F.cy - F.ry(z / F.L) * .15 + dy, z, .026, .12, .15), blk(OL, sd * (F.rx(z / F.L) + .056), F.cy - F.ry(z / F.L) * .15 + dy + .045, z, .012, .03, .15))));
+    // a feathered fly on the chest, hooked on with a small gold hook
+    const fy = F.cy - F.ry(.8) * .1 - .02, fz = F.L * .98 + .05;
+    add(B, ball(.04, '#e2483d', .06, fy, fz, 1.4, .8, .8), cone('#f2c14e', .03, .08, .13, fy - .01, fz, 0, 0, -Math.PI / 2), tor('#d9b23a', .025, .007, .06, fy - .05, fz, 0, 0, 0, Math.PI * 1.4));
+  } };
+  // Safari vest (Zoo keeper): a khaki vest with a brown hem and collar, a flap pocket on each side and a gold zoo star pinned on the chest
+  const safariVest = { id: 'safarivest', name: 'Safari vest', price: 60, b: (h, B) => { const F = B.userData.fit, KH = '#c9b57a', BR = '#7b5a35';
+    add(B, bandT(F, -.14, F.L * .97, .04, (u, v) => u < .07 ? C(BR) : Math.abs(v - .25) < .035 ? C(BR) : C(KH)));
+    add(B, bandT(F, F.L * .9, F.L * .97, .05, () => C(BR)));
+    [-1, 1].forEach(sd => [[.18, .06], [-.06, .02]].forEach(([z, dy]) => add(B, blk('#b09a5c', sd * (F.rx(z / F.L) + .05), F.cy - F.ry(z / F.L) * .15 + dy, z, .026, .12, .15), blk(BR, sd * (F.rx(z / F.L) + .056), F.cy - F.ry(z / F.L) * .15 + dy + .045, z, .012, .03, .15))));
+    const stS = new T.Shape(); for (let i = 0; i < 10; i++) { const an = Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? .026 : .065; i ? stS.lineTo(Math.cos(an) * rr, Math.sin(an) * rr) : stS.moveTo(Math.cos(an) * rr, Math.sin(an) * rr); }
+    add(B, flat(stS, '#f2c14e', .07, F.cy - F.ry(.8) * .1 - .02, F.L * .98 + .05, 0));
+  } };
+
+  // Bowling shirt: a teal shirt with a cream and red stripe across the chest, a white collar and a bowling pin on each side
+  const bowlShirt = { id: 'bowlshirt', name: 'Bowling shirt', price: 60, b: (h, B) => { const F = B.userData.fit;
+    add(B, bandT(F, -.14, F.L * .97, .04, (u) => u > .56 && u < .7 ? C('#fff2d2') : u > .7 && u < .74 ? C('#e2483d') : u > .52 && u <= .56 ? C('#e2483d') : u < .06 ? C('#1f7f8c') : C('#2aa6b5')));
+    add(B, bandT(F, F.L * .9, F.L * .97, .055, () => C('#ffffff')));
+    const pin = new T.Shape(); pin.moveTo(0, .17); pin.bezierCurveTo(.045, .17, .05, .1, .03, .06); pin.bezierCurveTo(.1, .0, .1, -.11, 0, -.14); pin.bezierCurveTo(-.1, -.11, -.1, .0, -.03, .06); pin.bezierCurveTo(-.05, .1, -.045, .17, 0, .17);
+    [-1, 1].forEach(sd => { const z = .02, x = sd * (F.rx(z / F.L) + .046), y = F.cy - F.ry(z / F.L) * .05; add(B, flat(pin, '#ffffff', x, y, z + .0, sd * Math.PI / 2 * -1 + Math.PI / 2 * (sd > 0 ? 0 : 0)), (() => { const s = blk('#e2483d', x + sd * .004, y + .075, z, .004, .022, .07); return s; })());
+      const r = new T.Mesh(new T.PlaneGeometry(.05, .02), lit('#e2483d')); r.position.set(x + sd * .006, y + .07, z); r.rotation.y = sd * Math.PI / 2; add(B, r); });
+  } };
+
+  /* ---------- registration ---------- */
+  const capes = [], crowns = [], SECS = [['go', 'Explorer', '#4fa9e6'], ['job', 'Jobs', '#e8615a'], ['play', 'Bowling', '#f39a3a'], ['sch', 'School', '#6f86e0'], ['book', 'Books', '#c48a52'], ['fish', 'Fish', '#2fb3a6'],
+    ['pals', 'Friends', '#f08cb8'], ['pets', 'Pets', '#b98ad8'], ['home', 'Home', '#7cc15e'], ['coin', 'Coins', '#e0b030'], ['cake', 'Birthday', '#ff8f6b'], ['top', 'Mayor', '#8e5bd0']];
+  SECS.forEach(([k, n, col]) => { crowns.push(crownOf('gcrown_' + k, n + ' crown', col)); capes.push(capeOf('gcape_' + k, n + ' cape', col)); });
+  const reg = (slot, items) => items.forEach(o => { OUT[slot] = OUT[slot] || []; o.slot = slot; const k = OUT[slot].findIndex(x => x.id === o.id); if (k >= 0) OUT[slot][k] = o; else OUT[slot].push(o); OUT_BY_ID[o.id] = o; });
+  reg('hat', [fishHat, coasterCap, robinCap, bdayCrown, iceBand, safariHat].concat(crowns, hennins)); reg('back', capes); reg('body', [chefApron, fishVest, bowlShirt, safariVest]); reg('earring', [friendBand]);
+  window.KC_PRIZE_NEW = ['fishhat', 'coastercap', 'robincap', 'bdaycrown', 'iceband', 'safarihat', 'chefapron', 'fishvest', 'bowlshirt', 'safarivest', 'friendband', 'hennin-red', 'hennin-green', 'hennin-mint', 'hennin-indigo'].concat(crowns.map(o => o.id), capes.map(o => o.id));
+  window.KC_PRIZE_SECS = SECS;
+  // computer kitties in the town never wear a prize piece (random looks pick from the Boutique lists)
+  { const NEW = window.KC_PRIZE_NEW, SL = ['hat', 'back', 'body', 'earring'], _bc = buildCat;
+    buildCat = function (look) {
+      if (look && (look.lod === 0 || look.npc === 1) && !look.real && SL.some(k => NEW.includes(look[k]))) { look = Object.assign({}, look); SL.forEach(k => { if (NEW.includes(look[k])) look[k] = ''; }); return _bc.apply(this, [look].concat([].slice.call(arguments, 1))); }
+      return _bc.apply(this, arguments);
+    };
+  }
+
+  /* ---------- the drawn Boutique stickers: flat fills, a brown outline, no circle behind ---------- */
+  const I = '#3a2a22';
+  const st = (w, f) => `fill="${f || 'none'}" stroke="${I}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+  const P = (d, f, w = 4) => `<path d="${d}" ${st(w, f)}/>`;
+  const Ci = (x, y, r, f, w = 4) => `<circle cx="${x}" cy="${y}" r="${r}" ${st(w, f)}/>`;
+  const E = (x, y, rx, ry, f, w = 4, rot = 0) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" ${rot ? `transform="rotate(${rot} ${x} ${y})" ` : ''}${st(w, f)}/>`;
+  const Rr = (x, y, w, h, f, rx = 4, sw = 4) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" ${st(sw, f)}/>`;
+  const L = (d, w = 3, c = I) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const hl = (x, y, rx = 5, ry = 3, rot = -30) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${rot} ${x} ${y})" fill="#fff" opacity=".65"/>`;
+  const lighter = (c, k) => { const v = parseInt(c.slice(1), 16), f = n => Math.round(n + (255 - n) * k); return '#' + ((1 << 24) + (f(v >> 16) << 16) + (f(v >> 8 & 255) << 8) + f(v & 255)).toString(16).slice(1); };
+  const darker = (c, k) => { const v = parseInt(c.slice(1), 16), f = n => Math.round(n * k); return '#' + ((1 << 24) + (f(v >> 16) << 16) + (f(v >> 8 & 255) << 8) + f(v & 255)).toString(16).slice(1); };
+  const hennin = (c, trim, veil) => P('M50 4 L78 84 L22 84Z', c) + P('M22 84 Q50 94 78 84 L76 76 Q50 86 24 76Z', trim, 3.5) + P('M50 4 Q86 16 90 56 Q80 44 62 40Z', veil, 3) + hl(42, 46, 4, 9, 15);
+  const crownIc = col => P('M16 74 L12 32 L32 50 L50 22 L68 50 L88 32 L84 74 Z', '#f2c14e') + P('M16 74 L84 74 L84 86 L16 86 Z', '#d9a82a') + Ci(12, 30, 6, col, 3.5) + Ci(50, 20, 6, col, 3.5) + Ci(88, 30, 6, col, 3.5) + P('M50 78 L58 70 L50 62 L42 70Z', col, 3.5) + hl(30, 60, 4, 8, 10);
+  const capeIc = col => P('M32 10 Q50 20 68 10 L92 92 Q50 100 8 92Z', col) + P('M8 92 Q50 100 92 92 L90 84 Q50 92 10 84Z', darker(col, .72), 3) + Ci(32, 12, 7, '#f2c14e', 3.5) + Ci(68, 12, 7, '#f2c14e', 3.5) + L('M32 14 Q50 24 68 14', 4) + Ci(50, 26, 5, lighter(col, .4), 3) + hl(30, 56, 4, 14, 20);
+  const D = {
+    chefapron: () => P('M32 16 Q50 -2 68 16', 'none', 4) + P('M30 16 L70 16 L74 42 L90 92 L10 92 L26 42Z', '#fdfdfb') + P('M12 84 Q50 92 88 84 L90 92 L10 92Z', '#7fb5e0', 3) + Rr(38, 56, 24, 17, '#cfe6f7', 3, 3.5) + L('M26 42 L10 36 M74 42 L90 36', 3.5) + hl(36, 34, 4, 9, 15),
+    fishvest: () => P('M26 10 L42 10 L50 26 L58 10 L74 10 L82 26 L78 92 L22 92 L18 26Z', '#d6c186') + P('M22 80 L78 80 L78 92 L22 92Z', '#5e7a47', 3) + L('M50 26 V80', 3) + Rr(24, 46, 18, 16, '#b89d5c', 3, 3.5) + Rr(58, 46, 18, 16, '#b89d5c', 3, 3.5) + L('M24 52 H42 M58 52 H76', 2.5) + E(36, 34, 7, 4, '#e2483d', 3, -20) + P('M42 34 L50 30', '#f2c14e', 3) + L('M26 10 L34 24 M74 10 L66 24', 3, '#5e7a47'),
+    fishhat: () => P('M10 66 Q50 82 90 66 Q84 78 50 86 Q16 78 10 66Z', '#c4ad68') + P('M22 66 Q20 28 50 24 Q80 28 78 66 Q50 76 22 66Z', '#d3bd7c') + P('M23 58 Q50 68 77 58 L77 64 Q50 74 23 64Z', '#4f7a46', 3) + E(62, 50, 8, 5, '#e2483d', 3, -15) + P('M54 50 L48 46 L48 54Z', '#e2483d', 2.5) + L('M70 52 Q74 60 68 62', 2.5, '#d9a82a') + hl(34, 42, 5, 8, 20),
+    coastercap: () => P('M16 66 Q16 24 50 24 Q84 24 84 66Z', '#2f8fe8') + P('M12 66 Q50 76 94 62 Q88 74 50 78 Q22 76 12 66Z', '#e2483d') + L('M26 48 Q50 40 74 48', 2.5, '#1d62b0') + Ci(50, 44, 9, 'none', 4).replace(/stroke="[^"]+"/, 'stroke="#ffd84a"') + L('M34 58 H66', 4.5, '#ffd84a') + Rr(46, 52, 8, 6, '#e2483d', 2, 2.5) + hl(32, 40, 4, 8, 20),
+    robincap: () => P('M18 70 Q18 28 50 24 Q82 28 82 70Z', '#3d8f4a') + P('M18 70 L82 70 L96 76 L50 82 L10 76Z', '#2c6b38', 3.5) + P('M64 28 Q86 12 90 -2 Q96 24 74 46Z', '#e2483d', 3.5) + L('M70 36 Q86 20 90 4', 2.5, '#fff1d0') + hl(34, 44, 5, 9, 20),
+    iceband: () => P('M10 74 Q50 48 90 74', 'none', 6).replace(/stroke="[^"]+"/, 'stroke="#ff8fb8"') + P('M38 40 L62 40 L50 76Z', '#e0a85a') + L('M44 46 L55 62 M52 42 L58 52 M56 42 L46 62', 2, '#b87a30') + Ci(50, 34, 12, '#fff0b8', 3.5) + Ci(50, 22, 12.5, '#a8e8cf', 3.5) + Ci(50, 9, 12, '#ff9ccb', 3.5) + Ci(50, -1, 4, '#d8283e', 3) + hl(45, 7, 3.5, 2.5),
+    friendband: () => P('M14 60 Q50 46 86 60 L86 78 Q50 92 14 78Z', '#6fd0bc') + P('M30 53 L44 51 L38 86 L26 83Z', '#ff7ab8', 3) + P('M54 51 L68 53 L64 84 L52 86Z', '#ff7ab8', 3) + L('M14 60 Q50 74 86 60 M14 78 Q50 92 86 78', 3.5, '#ffd84a') + Ci(88, 56, 7, '#ff7ab8', 3.5) + L('M88 62 Q94 76 90 90 M88 62 Q84 78 86 92', 3.5, '#ffd84a') + hl(30, 66, 4, 7, 15),
+    safarihat: () => P('M8 68 Q50 86 92 68 Q88 80 50 88 Q12 80 8 68Z', '#cdb877') + P('M20 68 Q18 26 50 20 Q82 26 80 68 Q50 78 20 68Z', '#dac88f') + P('M21 56 Q50 66 79 56 L79 63 Q50 73 21 63Z', '#7b5a35', 3) + L('M50 21 V66', 2.5, '#c4ad68') + Ci(50, 17, 4.5, '#7b5a35', 3) + hl(33, 40, 4.5, 9, 20),
+    safarivest: () => P('M26 10 L42 10 L50 26 L58 10 L74 10 L82 26 L78 92 L22 92 L18 26Z', '#c9b57a') + P('M22 80 L78 80 L78 92 L22 92Z', '#7b5a35', 3) + L('M50 26 V80', 3) + Rr(24, 50, 18, 16, '#b09a5c', 3, 3.5) + Rr(58, 50, 18, 16, '#b09a5c', 3, 3.5) + L('M24 56 H42 M58 56 H76', 2.5) + P('M34 30 L37 38 L45 38 L39 43 L41 51 L34 46 L27 51 L29 43 L23 38 L31 38Z', '#f2c14e', 3) + L('M26 10 L34 24 M74 10 L66 24', 3, '#7b5a35'),
+    bowlshirt: () => P('M32 16 Q50 26 68 16 L90 30 L80 46 L72 42 L72 86 L28 86 L28 42 L20 46 L10 30 Z', '#2aa6b5') + P('M28 52 L72 52 L72 66 L28 66Z', '#fff2d2', 3) + L('M28 52 H72 M28 66 H72', 3, '#e2483d') + P('M32 16 Q50 26 68 16 L62 12 Q50 20 38 12Z', '#ffffff', 3) + E(50, 76, 5, 6, '#ffffff', 2.5) + P('M20 46 L10 30 L32 16 L34 30Z', '#1f7f8c', 3) + P('M80 46 L90 30 L68 16 L66 30Z', '#1f7f8c', 3),
+    bdaycrown: () => P('M14 76 L12 34 L31 52 L50 24 L69 52 L88 34 L86 76Z', '#ffd84a') + P('M14 76 L86 76 L86 90 L14 90Z', '#ff8fb8') + Ci(12, 32, 6, '#6fd0ff', 3.5) + Ci(50, 22, 6, '#ff8fb8', 3.5) + Ci(88, 32, 6, '#a8e8cf', 3.5) + Ci(30, 83, 3.5, '#ffffff', 2.5) + Ci(50, 83, 3.5, '#6fd0ff', 2.5) + Ci(70, 83, 3.5, '#ffd84a', 2.5) + hl(30, 58, 4, 8, 10),
+    'hennin-red': () => hennin('#e0463f', '#fff6e0', '#ffd6d2'), 'hennin-green': () => hennin('#4fae5f', '#ffd84a', '#d9f4dc'), 'hennin-mint': () => hennin('#6fd0bc', '#ffffff', '#d8f7ef'), 'hennin-indigo': () => hennin('#4a56c8', '#f2c14e', '#d8dcff'),
+  };
+  SECS.forEach(([k, n, col]) => { D['gcrown_' + k] = () => crownIc(col); D['gcape_' + k] = () => capeIc(col); });
+  const was = window.kcItemIcon;
+  window.kcItemIcon = id => was(id) || (D[id] ? D[id]() : '');
+  window.KC_ITEM_ICON_IDS = (window.KC_ITEM_ICON_IDS || []).concat(Object.keys(D).filter(k => !(window.KC_ITEM_ICON_IDS || []).includes(k)));
+  window.KC_PRIZE_ICONS = D;
 })();
 /* Christmas for the town's computer kitties (Demi, 15 Nov): they wear the elf costume, a Santa hat or the reindeer outfit, and the school bus driver is Santa Claus.
    Standalone plug-in for the season slot (season.js): it only does something when the season is Christmas (a season whose id has "christ" or "xmas" in it), so it
@@ -23499,7 +23720,7 @@ function homeTick(t, dt) {
 // The prize is picked and kept right away, then the kitty hands it over in a gift box (gift.js) that opens with a tap.
 function rollPrize(msg) {
   const r = Math.random(); let icon;
-  const outfits = Object.values(OUT_BY_ID).filter(o => o.price > 0 && !save.owned.includes(o.id));
+  const outfits = Object.values(OUT_BY_ID).filter(o => o.price > 0 && !save.owned.includes(o.id) && !(window.kcPrizeOnly && kcPrizeOnly(o.id)));
   const furn = FURN.filter(f => f.price > 0);
   if (r < .3 && outfits.length) { const o = pick(outfits); save.owned.push(o.id); icon = o.icon || '👗'; msg += ' A new outfit for you!'; }
   else if (r < .6) { const f = pick(furn); save.furn[f.id] = (save.furn[f.id] || 0) + 1; icon = f.icon; msg += ' A new thing for your house!'; }
@@ -25741,7 +25962,7 @@ const GAMES = {
       if (save.boxDay === new Date().toDateString()) { speak('The treasure box opens again tomorrow!'); bump(tb, 'shake'); return sfx.oops(); }
       save.boxDay = new Date().toDateString(); tb.textContent = '🔒';
       const r = Math.random(); let icon, msg;
-      const outfits = Object.values(OUT_BY_ID).filter(o => o.price > 0 && !save.owned.includes(o.id));
+      const outfits = Object.values(OUT_BY_ID).filter(o => o.price > 0 && !save.owned.includes(o.id) && !(window.kcPrizeOnly && kcPrizeOnly(o.id)));
       const furn = FURN.filter(f => f.price > 0);
       if (r < .3 && outfits.length) { const o = pick(outfits); save.owned.push(o.id); icon = o.icon || '👗'; msg = 'A new outfit for you!'; }
       else if (r < .55) { const f = pick(furn); save.furn[f.id] = (save.furn[f.id] || 0) + 1; icon = f.icon; msg = 'A new thing for your house!'; }
@@ -25822,7 +26043,7 @@ const GAMES = {
     const buy = btn('act', ''); left.append(buy);
     root.append(orderBox('Welcome to the Boutique! Try on anything you like.', null, '🐈‍⬛'), wrap); wrap.append(left, right);
     putPreview(pv);
-    const SLOTS = ['hat', 'neck', 'face', 'back', 'body', 'hair', 'earring'].filter(s => OUT[s]), SETS = window.OUTFIT_SETS || [];
+    const SLOTS = ['hat', 'neck', 'face', 'back', 'body', 'hair', 'earring'].filter(s => OUT[s]), SETS = window.kcPrizeSets ? kcPrizeSets(window.OUTFIT_SETS || []) : (window.OUTFIT_SETS || []);   // v36.40: prize pieces are not sold (prizes.js)
     const trying = Object.assign({ body: '' }, save.look);
     let slot = SETS.length ? 'sets' : 'hat', trySet = null;
     const tabs = h('div', 'tabs'), grid = h('div', 'tools');
@@ -25849,7 +26070,7 @@ const GAMES = {
         });
       } else {
         const none = btn('tool', '🚫', 'Nothing'); none.setAttribute('aria-pressed', String(!trying[slot])); none.onclick = () => { trying[slot] = ''; sfx.tap(); draw(); }; grid.append(none);
-        OUT[slot].forEach(o => {
+        OUT[slot].filter(o => !(window.kcPrizeHidden && kcPrizeHidden(o.id))).forEach(o => {
           const own = save.owned.includes(o.id);
           const b = btn('tool', outfitIcon(o) + `<span class="price${own ? ' own' : ''}">${own ? '✓' : '🪙' + o.price}</span>`, o.name || o.id);
           b.setAttribute('aria-pressed', String(trying[slot] === o.id));
@@ -27249,7 +27470,7 @@ KCG.level = () => KCG.age() >= 6 ? 2 : 1;
   // same prizes as always: 30% an outfit you do not own yet, 25% a furniture piece, otherwise 5 to 15 coins; one a day
   function rollPrize() {
     const r = Math.random(); let icon, msg;
-    const outfits = Object.values(OUT_BY_ID).filter(o => o.price > 0 && !save.owned.includes(o.id)), furn = FURN.filter(f => f.price > 0);
+    const outfits = Object.values(OUT_BY_ID).filter(o => o.price > 0 && !save.owned.includes(o.id) && !(window.kcPrizeOnly && kcPrizeOnly(o.id))), furn = FURN.filter(f => f.price > 0);
     if (r < .3 && outfits.length) { const o = pick(outfits); save.owned.push(o.id); icon = o.icon || '👗'; msg = 'A new outfit for you!'; }
     else if (r < .55) { const f = pick(furn); save.furn[f.id] = (save.furn[f.id] || 0) + 1; icon = f.icon; msg = 'A new thing for your house!'; }
     else { const c = 5 + rand(11); save.coins += c; icon = '🪙 +' + c; msg = 'Treasure coins!'; }
@@ -78921,6 +79142,7 @@ function drawOne(id) {
     b.list().forEach(([pic, ok, name]) => { const m = h('div', 'bd-mini' + (ok ? '' : ' no')), sp = h('span', 'p'); if (typeof pic === 'string' && ART[artKey(pic)] && /\p{Extended_Pictographic}/u.test(pic)) sp.textContent = pic; else sp.innerHTML = smallPic(pic, 34); const t = h('span'); t.textContent = nameOf({ name: name }); m.append(sp, t); L.append(m); });
     one.append(L);
   }
+  try { const pz = window.kcPrizes && window.kcPrizes.line(id); if (pz) one.append(pz); } catch (e) { noteErr(e); }   // prizes.js: the prize this sticker brings
   p.append(hd(drawList), one);
   if (got) {
     const on = D().f.includes(id), pin = btn('bd-pin' + (on ? ' on' : ''), '⭐', on ? 'It is a favorite. Tap to undo.' : 'Make it a favorite'); pin.append(document.createTextNode(on ? ' My favorite' : ' Make it a favorite'));
@@ -79055,6 +79277,218 @@ window.kcBadges = {
   seeButton, open: openApp, check, enc, dec, has, freeNow, showNew, medal, stamp, sayOf, get queue() { return queue; }, data: () => save.bdg,
 };
 check();
+})();
+/* ================= Prizes from stickers (Demi, 28 Nov 2026) =================
+   "instead of being able to buy a firefighter costume, make it so its a reward for getting the firefighting sticker", "these items arrive in gift boxes that you tap to open", "some of the ultra misc. items can be from the sad kitty".
+   A prize is a piece (or a few) that is NOT in the Boutique any more and that a kitty earns by playing: a sticker, every book of a story, a streak. When she earns it, a gift box floats up the way the sad kitty's does (gift.js),
+   she taps it, the lid pops, and a "You earned a prize!" card shows the pieces with one big Wear it button (a house piece says Go home).
+   - save.prz: g = prizes already handled (a kitty who already owns the pieces gets no box, she keeps them), w = prizes waiting for a box, e = prizes a game says she earned (kcPrizes.earn), c.ice = ice cream streak.
+     Nothing here is ever sent to a friend or counted; a backup carries it (applyBackup is wrapped).
+   - The piece is put in her closet (save.owned) or her toy box (save.furn) when the BOX is handed over, not before, so the Boutique never spoils the surprise. The Boutique and every random gift leave prize pieces out until she owns them
+     (kcPrizeHidden, kcPrizeOnly, kcPrizeSets); a piece she already owns stays and can be worn.
+   - An outfit's kit (a pirate coat brought its hat and eye patch, a fairy gown its wings, a princess gown its pink cone hat) no longer brings a prize piece; a kitty who was wearing one of those keeps it (one time, save.prz.k).
+   - The sad kitty's gift (rollPrize, b7.js) is replaced here: when it is an outfit it comes from the small pieces nobody sells any more (KIND, party hat, beanie, glasses, hoops) first, and is shown with Wear it.
+   - Hooks for the other threads: kcPrizes.earn('goliath' | 'shark' | 'merkitty') (the Goliath Grouper, a Shark Dodger round, a Go Fish Full Set); every sticker prize follows its sticker by itself.
+   Test handle window.kcPrizes. New prizes only go on the END of PR. */
+(() => {
+if (typeof OUT === 'undefined' || !window.kcBadges || typeof giftHand !== 'function' || typeof giftDone !== 'function' || typeof rollPrize !== 'function') return;
+const KB = window.kcBadges, SLOTS = ['hat', 'neck', 'face', 'back', 'body', 'hair', 'earring'], O = '#3a2a22';
+const read = id => !!(save.krd && save.krd[id]), allRead = ids => ids.every(read), has = id => KB.has(id);
+const adventure = () => (typeof KCR_BOOKS !== 'undefined' ? KCR_BOOKS : []).filter(b => b.th === 'adventure');
+
+/* ---------- the prizes ---------- */
+// st = the sticker it follows (the sticker's page tells her the prize), how = what the kid does (spoken on the sticker's page), out = closet pieces by slot, furn = house pieces, hook = a game says so (kcPrizes.earn)
+const PR = [
+  { id: 'ff', name: 'Firefighter outfit', st: 'ff', out: { body: 'firefighter', hat: 'firehelmet' } },
+  { id: 'dt', name: 'Police outfit', st: 'dt', out: { body: 'police', hat: 'police' } },
+  { id: 'ch', name: 'Chef hat and apron', st: 'ch', out: { hat: 'chef', body: 'chefapron' } },
+  { id: 'ast', name: 'Astronaut outfit', how: 'Read every Adventure book.', when: () => { const a = adventure(); return a.length ? a.every(b => read(b.id)) : has('bw'); }, out: { body: 'astronaut', hat: 'astrohelmet', back: 'jetpack' } },
+  { id: 'grad', name: 'Graduation cap', st: 's3', out: { hat: 'grad' } },
+  { id: 'pack', name: 'Backpack', st: 's1', out: { back: 'pack' } },
+  { id: 'pir', name: 'Pirate hat and eye patch', how: 'Read all three Treasure Island books.', when: () => allRead(['treasure1', 'treasure2', 'treasure3']), out: { hat: 'piratehat', face: 'eyepatch' } },
+  { id: 'fay', name: 'Fairy wings', how: 'Read all three Peter Pan books.', when: () => allRead(['pan1', 'pan2', 'pan3']), out: { back: 'fairywings' } },
+  { id: 'fm', name: 'Fisherman hat and vest', st: 'fm', out: { hat: 'fishhat', body: 'fishvest' } },
+  { id: 'rob', name: 'Robin Hood cap', how: 'Read both Robin Hood books.', when: () => allRead(['robin1', 'robin2']), out: { hat: 'robincap' } },
+  { id: 'rr', name: 'Roller coaster cap', st: 'rr', out: { hat: 'coastercap' } },
+  { id: 'ice', name: 'Ice cream headband', how: 'Win 3 stars three times in a row at the Ice Cream shop.', when: () => (save.prz.c.ice | 0) >= 3, out: { hat: 'iceband' } },
+  { id: 'mb', name: 'Bowling shirt', st: 'mb', out: { body: 'bowlshirt' } },
+  // one cone hat for each princess book she reads to the end
+  ...[['cinder', 'Cinderella', 'hennin-blue'], ['sleeping', 'Sleeping Beauty', 'hennin-lilac'], ['rapunzel', 'Rapunzel', 'hennin-gold'], ['thumb', 'Thumbelina', 'hennin-pink'],
+    ['snow', 'Snow White', 'hennin-red'], ['frog', 'The Frog Prince', 'hennin-green'], ['pea', 'The Princess and the Pea', 'hennin-mint'], ['twelve', 'The Twelve Dancing Princesses', 'hennin-indigo']]
+    .map(([bk, t, hat]) => ({ id: 'pc_' + bk, name: t + ' princess hat', how: 'Read ' + t + ' to the end.', when: () => read(bk), out: { hat } })),
+  // a crown and a cape in the color of a sticker group, for every sticker of that group
+  ...(window.KC_PRIZE_SECS || []).map(([k]) => ({ id: 'grp_' + k, grp: k, name: (KB.SEC.find(s => s.k === k) || {}).name + ' crown and cape', out: { hat: 'gcrown_' + k, back: 'gcape_' + k },
+    when: () => { const l = KB.B.filter(b => b.sec === k && !b.gone && !b.old); return l.length > 0 && l.every(b => has(b.id)); } })),
+  { id: 'bd1', name: 'Birthday crown', st: 'c1', out: { hat: 'bdaycrown' } },
+  { id: 'bd3', name: 'Birthday cake table', st: 'c3', furn: ['przcake'] },
+  { id: 'bd6', name: 'Balloon bunch', st: 'c6', furn: ['przballoons'] },
+  { id: 'host', name: 'Balloon arch', st: 'ph', furn: ['przarch'] },
+  { id: 'mayor', name: 'Golden kitty statue', st: 'mk', furn: ['przstatue'] },
+  { id: 'shelf', name: 'Trophy shelf', how: 'Get every sticker in one group.', when: () => PR.some(p => p.grp && has2(p.id)), furn: ['przshelf'] },
+  { id: 'goliath', name: 'Golden fishing rod and Goliath Grouper mount', how: 'Catch the Goliath Grouper.', hook: 1, furn: ['przrod', 'przgrouper'] },
+  { id: 'shark', name: 'Shark plushie', how: 'Play the Shark Dodger round without losing a worm.', hook: 1, furn: ['przshark'] },
+  { id: 'merkitty', name: 'Merkitty plushie', how: 'Get a Full Set at Go Fish.', hook: 1, furn: ['przmerkitty'] },
+  { id: 'zoo', name: 'Safari hat, vest and plushie basket', st: 'zk', out: { hat: 'safarihat', body: 'safarivest' }, furn: ['przzoo'] },
+  { id: 'parrot', name: 'Parrot plushie', st: 'cb', furn: ['przparrot'] },
+  { id: 'friend', name: 'Friendship bracelet', st: 'fr', out: { earring: 'friendband' } },
+];
+const PBY = Object.fromEntries(PR.map(p => [p.id, p]));
+PR.forEach(p => { if (p.hook) p.when = () => !!save.prz.e[p.id]; if (p.st) { p.when = () => has(p.st); if (!p.how) { const b = KB.B.find(b => b.id === p.st); p.how = b ? 'Get the ' + b.name + ' sticker.' : ''; } } });
+const has2 = id => !!save.prz.g[id];
+const ids = p => Object.values(p.out || {}).concat(p.furn || []);
+// every closet piece that only a prize gives (kept out of the Boutique and random gifts until she owns it)
+const ONLY = new Set(); PR.forEach(p => Object.values(p.out || {}).forEach(id => ONLY.add(id)));
+// pieces the sad kitty gives (not sold in the Boutique any more); she may still find the rest of the Boutique's outfits too
+const KIND = ['party', 'beanie', 'firebadge', 'round', 'star', 'heart', 'goldhoops', 'bighoops', 'hearts2', 'stars2'].filter(id => OUT_BY_ID[id]);
+const slotOf = id => SLOTS.find(s => OUT[s] && OUT[s].some(o => o.id === id));
+
+/* ---------- the save ---------- */
+function clean(v) {
+  const o = v && typeof v === 'object' && !Array.isArray(v) ? v : {}, ok = id => typeof id === 'string' && PBY[id], map = m => { const r = {}; if (m && typeof m === 'object' && !Array.isArray(m)) Object.keys(m).forEach(k => { if (ok(k) && m[k]) r[k] = m[k] === true ? 1 : Math.max(1, Math.min(9e15, Math.floor(+m[k]) || 1)); }); return r; };
+  return { g: map(o.g), e: map(o.e), w: Array.isArray(o.w) ? [...new Set(o.w.filter(ok))].slice(0, 60) : [], c: { ice: Math.max(0, Math.min(99, +(o.c && o.c.ice) | 0 || 0)) }, k: o.k ? 1 : 0 };
+}
+save.prz = clean(save.prz);
+
+/* ---------- what comes with an outfit ---------- */
+// a kit (outfits2.js) used to bring a prize piece (the pirate coat's hat and patch, the fairy gown's wings, the princess gown's pink cone hat): not any more. One time, a kitty who was wearing one keeps it.
+const KIT_WAS = {};
+(OUT.body || []).forEach(o => { if (!o.kit || ONLY.has(o.id)) return; const keep = {}, gone = {}; Object.keys(o.kit).forEach(s => (ONLY.has(o.kit[s]) ? gone : keep)[s] = o.kit[s]); if (Object.keys(gone).length) { KIT_WAS[o.id] = gone; o.kit = keep; } });
+function keepWorn() {
+  if (save.prz.k) return; save.prz.k = 1;
+  const l = save.look, w = l && KIT_WAS[l.body]; if (!w) return;
+  Object.keys(w).forEach(s => { if (!l[s]) { l[s] = w[s]; if (!save.owned.includes(w[s])) save.owned.push(w[s]); } });
+}
+keepWorn();
+
+/* ---------- picture of a prize piece ---------- */
+function art(id) {
+  const k = 'pz:' + id; if (ART[k]) return k;
+  const f = !FURN_BY_ID[id] && window.kcItemIcon && window.kcItemIcon(id); if (f) { ART[k] = f; return k; }
+  { const o = OUT_BY_ID[id], q = o && o.icon && ART[artKey(o.icon)]; if (q) { ART[k] = q; return k; } }   // an older outfit keeps its own drawn picture (chef, graduation cap, backpack)
+  // a house piece is shown by a little snapshot of the real model (the one the decorating tray uses)
+  if (FURN_BY_ID[id] && typeof furnThumb === 'function') { try { const u = furnThumb(id); if (u) { ART[k] = '<image href="' + u + '" x="0" y="0" width="100" height="100"/>'; return k; } } catch (e) { noteErr(e); } }
+  return '';
+}
+const svgOf = k => k && ART[k] ? `<svg viewBox="0 0 100 100" aria-hidden="true">${ART[k]}</svg>` : '';
+// a few older pieces have no name of their own (the Boutique read their id out)
+const PLAIN = { party: 'Party hat', beanie: 'Beanie', chef: 'Chef hat', grad: 'Graduation cap', pack: 'Backpack', chefapron: 'Chef apron' };
+const nameOfPiece = id => { const f = FURN_BY_ID[id]; if (f) return f.name || f.id; const o = OUT_BY_ID[id]; return o ? o.name || PLAIN[o.id] || o.id : ''; };
+
+/* ---------- earning, in a gift box ---------- */
+function newPieces(p) { return (p.out ? Object.values(p.out).filter(id => OUT_BY_ID[id] && !save.owned.includes(id)) : []).concat((p.furn || []).filter(id => FURN_BY_ID[id] && !(save.furn[id] > 0))); }
+function sweep() {
+  const z = save.prz; let ch = false;
+  for (const p of PR) {
+    if (z.g[p.id]) continue; let ok = false; try { ok = !!p.when(); } catch (e) { noteErr(e); }
+    if (p.id === 'shelf') ok = ok && PR.some(q => q.grp && z.g[q.id]);
+    if (!ok) continue;
+    z.g[p.id] = Date.now(); ch = true;
+    if (newPieces(p).length) z.w.push(p.id);   // she owns all of it already (she bought it before it became a prize): nothing to wrap
+  }
+  if (ch) persist();
+}
+let lastBox = 0;
+function deliver() {
+  const z = save.prz; if (!z.w.length || save.giftPending || (typeof GIFT !== 'undefined' && GIFT.g) || mode !== 'town' || !KB.freeNow() || !$('#kprz').hidden) return;
+  if (Date.now() - lastBox < 5000) return;
+  const id = z.w.shift(), p = PBY[id]; if (!p) return persist();
+  const fresh = newPieces(p); if (!fresh.length) return persist();
+  fresh.forEach(pid => { if (OUT_BY_ID[pid]) save.owned.push(pid); else save.furn[pid] = Math.max(1, save.furn[pid] | 0); });
+  const first = ids(p)[0]; lastBox = Date.now();
+  giftHand({ msg: 'You earned a prize!', icon: art(first) || (FURN_BY_ID[first] && FURN_BY_ID[first].icon) || '🎁', prize: id });
+}
+setInterval(() => { try { sweep(); deliver(); } catch (e) { noteErr(e); } }, 1500);
+
+/* ---------- the card that shows what was inside ---------- */
+const rv = h('div'); rv.id = 'kprz'; rv.hidden = true; document.body.append(rv);
+{ const st = document.createElement('style'); st.textContent = `
+#kprz{position:fixed;inset:0;z-index:71;display:grid;place-items:center;background:#3a2e2a88;padding:14px;box-sizing:border-box}
+#kprz .card{width:min(440px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px 18px 22px;overflow:hidden;position:relative;isolation:isolate}
+#kprz .ttl{font:800 32px var(--display);color:var(--accent)}
+#kprz .row{display:flex;flex-wrap:wrap;justify-content:center;gap:26px 14px;padding:30px 6px 10px;min-height:0;overflow-y:auto;width:100%;box-sizing:border-box}
+#kprz .one{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;width:150px;font:800 20px/1.1 var(--display);color:var(--ink);text-wrap:balance;animation:bdPop .6s cubic-bezier(.3,1.6,.5,1) both}
+#kprz .one::before{content:'';position:absolute;left:50%;top:75px;width:190px;height:190px;margin:-95px 0 0 -95px;border-radius:50%;background:repeating-conic-gradient(#ffe9a6 0 9deg,transparent 9deg 22deg);opacity:.8;animation:bdSpin 10s linear infinite;z-index:-1}
+#kprz .one .pic{width:150px;height:150px;filter:drop-shadow(0 3px 0 #0002)}#kprz .one .pic svg{width:100%;height:100%;display:block}
+#kprz .btns{display:flex;gap:26px;justify-content:center;margin-top:6px;flex:none}
+#kprz .btns button{width:96px;height:96px;border-radius:50%;padding:0;font-size:50px;display:grid;place-items:center}
+#kprz .btns .ic{width:58px;height:58px;vertical-align:0}
+@media (max-height:500px){#kprz .card{width:min(720px,100%);padding:12px 14px 14px}#kprz .one{width:110px;font-size:16px}#kprz .one::before{top:55px;width:130px;height:130px;margin:-65px 0 0 -65px}#kprz .one .pic{width:110px;height:110px}#kprz .btns button{width:72px;height:72px}#kprz .ttl{font-size:24px}#kprz .row{padding-top:18px;gap:18px 10px}}
+@media (prefers-reduced-motion:reduce){#kprz .one,#kprz .one::before{animation:none}}
+`; document.body.append(st); }
+function wear(out) {
+  const l = save.look; Object.keys(out).forEach(s => { if (SLOTS.includes(s) && OUT_BY_ID[out[s]] && save.owned.includes(out[s])) l[s] = out[s]; });
+  persist(); try { myCatModel(); pushPresence(true); } catch (e) { noteErr(e); }
+}
+// a card with pictures and the way to use them: out = closet pieces by slot, furn = house pieces
+function reveal(o) {
+  rv.textContent = ''; const cd = h('div', 'card'), row = h('div', 'row'), pieces = Object.values(o.out || {}).concat(o.furn || []), cap = o.furn && !o.out && pieces.length < 2 ? [o.name] : pieces.map(nameOfPiece);
+  cd.append(h('div', 'ttl', o.title || 'You earned a prize!'));
+  pieces.forEach((id, i) => { const one = h('div', 'one'), pic = h('div', 'pic'), k = art(id); pic.innerHTML = svgOf(k) || ''; one.append(pic); const t = h('span'); t.textContent = cap[i] || cap[0] || ''; one.append(t); one.style.animationDelay = (i * .18) + 's'; row.append(one); });
+  const bt = h('div', 'btns'), ok = btn('', '✅', 'Yay!'), close = () => { rv.hidden = true; };
+  ok.onclick = e => { e.stopPropagation(); sfx.tap(); close(); };
+  if (o.out && Object.keys(o.out).length) { const w = btn('go', '👗', 'Wear it'); w.onclick = e => { e.stopPropagation(); sfx.yay(); wear(o.out); close(); speak('Look at you!'); }; bt.append(ok, w); }
+  else if (o.furn) { const hm = btn('go', '🏠', 'Go home'); hm.onclick = e => { e.stopPropagation(); sfx.tap(); close(); const g = $('#go-home'); if (g) g.click(); }; bt.append(ok, hm); }
+  else bt.append(ok);
+  cd.append(row, bt); rv.append(cd); rv.hidden = false; try { sfx.yay(); } catch (e) { }
+  speak(o.say || ('You earned ' + (o.name || 'a prize') + '!' + (o.out ? ' Tap the green button to wear it!' : '')));
+}
+{ const _gd = giftDone; giftDone = function () {
+  const p = save.giftPending; if (!p || !(p.prize || p.wear)) return _gd.apply(this, arguments);
+  giftClear(); save.giftPending = null; persist(); updateCoins(); try { sfx.coin(); } catch (e) { }
+  const pz = p.prize && PBY[p.prize];
+  if (pz) reveal({ name: pz.name, out: pz.out, furn: pz.furn }); else if (p.wear) reveal({ title: 'A new outfit!', name: p.name, out: p.wear, say: 'A new outfit for you! Tap the green button to wear it!' });
+}; }
+
+/* ---------- the sad kitty's gift ---------- */
+rollPrize = function (msg) {
+  const r = Math.random(); let icon, wear, name;
+  const kinds = KIND.filter(id => !save.owned.includes(id)), rest = Object.values(OUT_BY_ID).filter(o => o.price > 0 && !save.owned.includes(o.id) && !ONLY.has(o.id) && !KIND.includes(o.id));
+  const pool = kinds.length ? kinds.map(id => OUT_BY_ID[id]) : rest, furn = FURN.filter(f => f.price > 0);
+  if (r < .3 && pool.length) { const o = pick(pool), s = slotOf(o.id); save.owned.push(o.id); icon = art(o.id) || o.icon || '👗'; name = nameOfPiece(o.id); if (s) wear = { [s]: o.id }; if (!wear) msg += ' A new outfit for you!'; }
+  else if (r < .6) { const f = pick(furn); save.furn[f.id] = (save.furn[f.id] || 0) + 1; icon = f.icon; msg += ' A new thing for your house!'; }
+  else { const c = 5 + rand(11); save.coins += c; icon = '🪙 +' + c; }
+  return wear ? { msg, icon, wear, name } : { msg, icon };
+};
+
+/* ---------- the ice cream streak: three 3-star games in a row ---------- */
+{ const _pay = pay; pay = function (stars) {
+  try { if (mode === 'shop' && me.lastShop && me.lastShop.id === 'icecream' && (stars | 0) > 0) { const c = save.prz.c; c.ice = (stars | 0) >= 3 ? Math.min(99, (c.ice | 0) + 1) : 0; persist(); } } catch (e) { noteErr(e); }
+  return _pay.apply(this, arguments);
+}; }
+{ const _ab = applyBackup; applyBackup = function (v) { const r = _ab.apply(this, arguments); save.prz = clean(v && v.prz); keepWorn(); return r; }; }
+
+/* ---------- what the Boutique and the random gifts leave out ---------- */
+window.kcPrizeOnly = id => ONLY.has(id);
+window.kcPrizeHidden = id => (ONLY.has(id) || KIND.includes(id)) && !save.owned.includes(id);
+// a one-tap costume that holds a prize piece she does not own yet: the firefighter, police, astronaut and pirate captain costumes are the prize, so they leave; the others lose that piece (the fairy costume its wings) and cost a little less
+const SET_PRIZE = ['set-firefighter', 'set-police', 'set-astronaut', 'set-pirate'];
+window.kcPrizeSets = list => list.map(st => {
+  const bad = SLOTS.filter(s => st[s] && window.kcPrizeHidden(st[s])); if (!bad.length) return st; if (SET_PRIZE.includes(st.id)) return null;
+  const c = Object.assign({}, st), was = SLOTS.reduce((a, s) => a + (st[s] && OUT_BY_ID[st[s]] ? OUT_BY_ID[st[s]].price : 0), 0); bad.forEach(s => delete c[s]);
+  const now = SLOTS.reduce((a, s) => a + (c[s] && OUT_BY_ID[c[s]] ? OUT_BY_ID[c[s]].price : 0), 0); c.price = Math.max(1, Math.round(st.price * (was ? now / was : 1))); return c;
+}).filter(Boolean);
+
+/* ---------- the line on a sticker's page: the prize's picture and name (faded until she has it), a tap says it ---------- */
+{ const st = document.createElement('style'); st.textContent = `
+.bd-prize{margin:12px auto 0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.bd-prize .pz{display:flex;align-items:center;gap:8px;max-width:100%;padding:4px 16px 4px 6px;border-radius:22px;border:3px solid #3a2a22;background:#fff7e3;font:800 18px/1.1 var(--display);color:var(--ink);opacity:.8;cursor:pointer;text-align:left}
+.bd-prize .pz.got{opacity:1;background:#fff0b8}
+.bd-prize .pz .p{flex:none;width:46px;height:46px;display:block}.bd-prize .pz .p svg{width:100%;height:100%;display:block}`; document.body.append(st); }
+function line(id) {
+  const l = window.kcPrizes.forSticker(id).filter(q => q.pic); if (!l.length) return null;
+  const box = h('div', 'bd-prize');
+  l.forEach(q => { const got = !!save.prz.g[q.id], row = h('div', 'pz' + (got ? ' got' : '')), pic = h('span', 'p'), t = h('span'); pic.innerHTML = svgOf(q.pic); t.textContent = (got ? 'You got: ' : q.grp ? 'Get them all: ' : 'Prize: ') + q.name; row.append(pic, t); row.onclick = e => { e.stopPropagation(); speak(got ? 'You got ' + q.name + '!' : q.grp ? 'Get every sticker in this group to win ' + q.name + '!' : 'The prize is ' + q.name + '!'); }; box.append(row); });
+  return box;
+}
+
+window.kcPrizes = {
+  PR, PBY, ONLY, KIND, KIT_WAS, sweep, deliver, reveal, wear, clean, art,
+  earn: id => { if (PBY[id] && PBY[id].hook && !save.prz.e[id]) { save.prz.e[id] = Date.now(); persist(); setTimeout(() => { try { sweep(); } catch (e) { noteErr(e); } }, 50); } },
+  forSticker: id => PR.filter(p => p.st === id || (p.grp && (KB.B.find(b => b.id === id) || {}).sec === p.grp)).map(p => ({ id: p.id, name: p.name, grp: p.grp || '', pic: art(ids(p)[0]), how: p.how || (p.grp ? 'Get every sticker in this group.' : '') })),
+  line,
+  data: () => save.prz,
+};
+sweep();
 })();
 /* Coffee shop, first visit (Demi, 31 Oct, Kyle #92 idea 7): the narrator says once "Tap the glowing cup to make coffee." so a new kid finds the work picture.
    Spoken only, no sentence on screen; the flag is like save.walkTip (one time per save). */
@@ -79988,6 +80422,280 @@ check();
   if (typeof window.kcStoryShelfPiece !== 'function' || FURN_BY_ID.storyshelf) return;
   const c = FURN_CATS.find(c => c.name === 'Living room'), n = { id: 'storyshelf', icon: '📚', price: 100, tab: 'Living room', bake: 1, fp: [2.0, .5], b: g => window.kcStoryShelfPiece(g) };
   n.i = FURN.length; FURN.push(n); FURN_BY_ID.storyshelf = n; if (c) c.items.push(n);
+})();
+/* ================= House prizes (Demi, 28 Nov 2026) =================
+   Pieces for the house that are NOT sold in the Home Store: a kid earns them (prizes.js: a sticker, a catch, a Shark Dodger round, a Go Fish Full Set) and they arrive in a gift box.
+   They are ordinary furniture (price 0, never in a store tab), so they show in the decorating tray once she owns one (save.furn[id] = 1) and travel in presence like any piece.
+   NEW furniture goes at the END of the list (saves use ids, presence uses the index), so this file stays after every file that adds furniture and before halfprice.js.
+   przrod       Golden fishing rod, on the wall (Goliath Grouper)           przgrouper  Goliath Grouper fish mount, on the wall (Goliath Grouper)
+   przshark     Shark plushie (Shark Dodger)                                 przmerkitty Merkitty plushie (Go Fish Full Set)
+   przshelf     Trophy shelf (every sticker of one group)                    przarch     Balloon arch (Party host)
+   przcake      Birthday cake table (3 month birthday)                       przballoons Balloon bunch (6 month birthday)
+   przstatue    Golden kitty statue of the house owner's own kitty (Mayor of Kitty City; the shape of her ears and tail in gold, no clothes; a visitor sees the owner's, not hers)
+   Test handle window.kcPrizeHouse. */
+(function prizeHouse() {
+  if (typeof FURN === 'undefined' || typeof RK === 'undefined' || !window.kcBedFun) return;
+  const R = RK, PI = Math.PI, UP = new T.Vector3(0, 1, 0), V = new T.Vector3();
+  const SP = new T.SphereGeometry(1, 16, 11), SPl = new T.SphereGeometry(1, 10, 7), BXg = new T.BoxGeometry(1, 1, 1), TORg = {};
+  const lam = {}; const L = (c, o) => lam[c + (o ? JSON.stringify(o) : '')] || (lam[c + (o ? JSON.stringify(o) : '')] = new T.MeshLambertMaterial(Object.assign({ color: c, side: T.DoubleSide }, o || {})));
+  const GOLD = () => R.gold('#e8b830'), PL = (c, k) => R.plushMat(c, { k: 'pz' + (k || '') });
+  const rngOf = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const ell = (g, m, x, y, z, rx, ry, rz, rot, lo) => { const o = new T.Mesh(lo ? SPl : SP, m); o.position.set(x, y, z); o.scale.set(rx, ry, rz); if (rot) { o.rotation.order = 'YXZ'; o.rotation.set(rot[0] || 0, rot[1] || 0, rot[2] || 0); } g.add(o); return o; };
+  const blk = (g, m, x, y, z, w, h, d, rot) => { const o = new T.Mesh(BXg, m); o.position.set(x, y, z); o.scale.set(w, h, d); if (rot) o.rotation.set(rot[0] || 0, rot[1] || 0, rot[2] || 0); g.add(o); return o; };
+  const cyl = (g, m, x, y, z, rt, rb, h, rot, seg = 20, open) => { const o = new T.Mesh(new T.CylinderGeometry(rt, rb, h, seg, 1, !!open), m); o.position.set(x, y, z); if (rot) o.rotation.set(rot[0] || 0, rot[1] || 0, rot[2] || 0); g.add(o); return o; };
+  const cone = (g, m, x, y, z, r, h, rot, seg = 14) => cyl(g, m, x, y, z, 0, r, h, rot, seg);
+  const tor = (g, m, x, y, z, r, t, rot, arc) => { const k = (arc || 0) + '|' + r + '|' + t, o = new T.Mesh(TORg[k] || (TORg[k] = new T.TorusGeometry(r, t, 8, 24, arc || PI * 2)), m); o.position.set(x, y, z); if (rot) o.rotation.set(rot[0] || 0, rot[1] || 0, rot[2] || 0); g.add(o); return o; };
+  const rod = (g, m, a, b, r, seg = 6) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), o = new T.Mesh(new T.CylinderGeometry(r, r, l, seg), m); o.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); o.quaternion.setFromUnitVectors(UP, V.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize()); g.add(o); return o; };
+  const BEAD = () => R.metal('#17110f', 120, '#ffffff'), WHITE = () => R.matte('#ffffff');
+  const bead = (g, x, y, z, r) => { ell(g, BEAD(), x, y, z, r, r * 1.08, r * .75, null, 1); ell(g, WHITE(), x + r * .3, y + r * .42, z + r * .45, r * .3, r * .3, r * .22, null, 1); };
+
+  /* ---------- the golden fishing rod, on the wall ---------- */
+  function buildRod(g) {
+    const G = GOLD(), WOOD = L('#6b4426'), Y = 1.62, q = new T.Group(); q.position.set(0, 0, 0); g.add(q);
+    [-.5, .5].forEach(x => { blk(q, WOOD, x, Y - .02, .016, .08, .16, .032); cyl(q, R.iron(), x, Y, .05, .012, .012, .07, [PI / 2, 0, 0]); tor(q, G, x, Y, .075, .03, .009, [0, PI / 2, 0]); });
+    const rd = new T.Mesh(new T.CylinderGeometry(.024, .008, 1.5, 12), G); rd.rotation.z = PI / 2; rd.position.set(0, Y, .075); q.add(rd);
+    cyl(q, L('#d9b48a'), -.55, Y, .075, .034, .034, .32, [0, 0, PI / 2]); [-.71, -.39].forEach(x => cyl(q, G, x, Y, .075, .04, .04, .025, [0, 0, PI / 2]));
+    cyl(q, G, -.34, Y - .075, .075, .05, .05, .034, [PI / 2, 0, 0]); cyl(q, R.iron(), -.34, Y - .075, .075, .018, .018, .045, [PI / 2, 0, 0]); rod(q, R.iron(), [-.34, Y - .075, .09], [-.3, Y - .105, .108], .005);
+    [-.12, .12, .3, .46, .58, .67, .72].forEach((x, i) => { const r = .022 - i * .0022; tor(q, G, x, Y - r - .006, .075, r, .004, [0, PI / 2, 0]); rod(q, G, [x, Y - .004, .075], [x, Y - r * 2, .075], .0035); });
+    rod(q, L('#9ad0e8'), [.72, Y - .03, .075], [.76, Y - .3, .1], .0014);
+    ell(q, L('#e2483d'), .76, Y - .335, .1, .03, .036, .03, null, 1); ell(q, L('#ffffff'), .76, Y - .31, .1, .03, .01, .03, null, 1);
+    blk(q, G, 0, Y - .2, .012, .26, .05, .012);
+  }
+
+  /* ---------- the Goliath Grouper, mounted on a plaque ---------- */
+  // Demi, 28 Nov: "grouper needs realism work". A real fish shape: one smooth lofted body (a big head, a small eye, a wide mouth with the lower jaw out), fins that fan out flat in the plaque's plane with
+  // their rays painted on, and a mottled olive and gold skin painted on a texture (dark blotches and spots, a pale belly). Head to the left, tail to the right.
+  const GT = {};
+  const skinMat = () => GT.s || (GT.s = new T.MeshLambertMaterial({ side: T.DoubleSide, map: kcPaintTex(512, 256, (c, w, h) => {
+    const rr = rngOf(11), gr = c.createLinearGradient(0, 0, 0, h);
+    [[0, '#6f6238'], [.14, '#8a7a48'], [.22, '#cdbd8c'], [.3, '#ddd0a2'], [.4, '#b2a26c'], [.5, '#8e7e4a'], [.62, '#6e6036'], [.75, '#463c22'], [.9, '#5d5230'], [1, '#6f6238']].forEach(([q, col]) => gr.addColorStop(q, col));
+    c.fillStyle = gr; c.fillRect(0, 0, w, h);
+    const blob = (n, rx, ry, col, a0, a1) => { for (let k = 0; k < n; k++) { c.fillStyle = 'rgba(' + col + ',' + (a0 + rr() * (a1 - a0)) + ')'; c.beginPath(); c.ellipse(rr() * w, rr() * h, rx[0] + rr() * rx[1], ry[0] + rr() * ry[1], rr() * 3, 0, 7); c.fill(); } };
+    blob(46, [6, 16], [4, 9], '205,185,115', .06, .16);      // pale golden patches
+    blob(150, [5, 14], [3, 8], '58,44,20', .14, .34);        // dark mottling
+    blob(300, [1.4, 2.6], [1.2, 2.2], '30,22,10', .5, .9);   // small dark spots
+    blob(90, [2, 3], [1.6, 2.4], '236,220,160', .25, .5);    // a few light flecks
+  }) }));
+  const finMat = () => GT.f || (GT.f = new T.MeshLambertMaterial({ side: T.DoubleSide, map: kcPaintTex(256, 96, (c, w, h) => {
+    const gr = c.createLinearGradient(0, h, 0, 0); [[0, '#4a3f24'], [.55, '#76683f'], [.9, '#8a7a4a'], [1, '#b3a368']].forEach(([q, col]) => gr.addColorStop(q, col)); c.fillStyle = gr; c.fillRect(0, 0, w, h);
+    const rr = rngOf(5); for (let k = 0; k < 16; k++) { const x = (k + .5) / 16 * w; c.strokeStyle = 'rgba(40,31,16,.6)'; c.lineWidth = 2.2; c.beginPath(); c.moveTo(x, h); c.lineTo(x + (rr() - .5) * 3, 0); c.stroke(); }
+    for (let k = 0; k < 40; k++) { c.fillStyle = 'rgba(35,26,12,' + (.25 + rr() * .3) + ')'; c.beginPath(); c.ellipse(rr() * w, rr() * h, 2 + rr() * 4, 2 + rr() * 3, 0, 0, 7); c.fill(); }
+  }) }));
+  // the body: stations [x, centre y, half height, half thickness] smoothed with Catmull-Rom
+  const GST = [[-.66, -.04, .004, .004], [-.62, -.035, .04, .035], [-.56, -.02, .095, .07], [-.46, 0, .15, .095], [-.32, .02, .195, .115], [-.14, .03, .215, .125], [.04, .035, .205, .12], [.2, .03, .17, .095], [.36, .025, .115, .062], [.5, .025, .07, .04], [.58, .025, .004, .004]];
+  const crm = (a, b, c, d, t) => .5 * (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (-a + 3 * b - 3 * c + d) * t * t * t);
+  const gAt = u => { const n = GST.length - 1, k = Math.min(n - 1, Math.floor(u * n)), t = u * n - k, P = q => GST[Math.max(0, Math.min(n, q))]; return [0, 1, 2, 3].map(m => crm(P(k - 1)[m], P(k)[m], P(k + 1)[m], P(k + 2)[m], t)); };
+  const gTab = []; for (let q = 0; q <= 240; q++) gTab.push(gAt(q / 240));
+  const gProf = x => { let b = gTab[0]; gTab.forEach(r => { if (Math.abs(r[0] - x) < Math.abs(b[0] - x)) b = r; }); return b; };
+  const gZ = (x, y) => { const r = gProf(x), k = (y - r[1]) / Math.max(.01, r[2]); return r[3] * Math.sqrt(Math.max(0, 1 - k * k)); };   // how far the skin stands out of the plaque's middle plane
+  function fishBody(g) {
+    const N = 64, S = 28, pos = [], uv = [], idx = [];
+    for (let i = 0; i <= N; i++) { const r = gAt(i / N); for (let j = 0; j <= S; j++) { const a = PI + j / S * PI * 2; pos.push(r[0], r[1] + Math.max(.003, r[2]) * Math.sin(a), Math.max(.003, r[3]) * Math.cos(a)); uv.push(i / N, j / S); } }
+    for (let i = 0; i < N; i++) for (let j = 0; j < S; j++) { const a = i * (S + 1) + j, b = a + S + 1; idx.push(a, a + 1, b, b, a + 1, b + 1); }
+    const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); geo.setIndex(idx); geo.computeVertexNormals();
+    const o = new T.Mesh(geo, skinMat()); g.add(o); return o;
+  }
+  // a fin: a fan of rays round a base point, drawn flat (rIn .. rOut(t) along the arc a0..a1)
+  function fan(g, cx, cy, z, a0, a1, rIn, rOut, curve) {
+    const nA = 18, nR = 5, pos = [], uv = [], idx = [];
+    for (let k = 0; k <= nA; k++) { const t = k / nA, a = a0 + (a1 - a0) * t, ro = rOut * curve(t); for (let i = 0; i <= nR; i++) { const q = i / nR, r = rIn + (ro - rIn) * q; pos.push(cx + Math.cos(a) * r, cy + Math.sin(a) * r, z); uv.push(t, q); } }
+    for (let k = 0; k < nA; k++) for (let i = 0; i < nR; i++) { const a = k * (nR + 1) + i, b = a + nR + 1; idx.push(a, a + 1, b, b, a + 1, b + 1); }
+    const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); geo.setIndex(idx); geo.computeVertexNormals();
+    const o = new T.Mesh(geo, finMat()); g.add(o); return o;
+  }
+  function buildGrouper(g) {
+    const BOARD = L('#6b4426'), TRIM = L('#8d5d36'), Y = 1.52;
+    blk(g, BOARD, 0, Y, .022, 1.56, .66, .044); blk(g, TRIM, 0, Y + .325, .045, 1.6, .03, .035); blk(g, TRIM, 0, Y - .325, .045, 1.6, .03, .035); blk(g, TRIM, -.79, Y, .045, .03, .66, .035); blk(g, TRIM, .79, Y, .045, .03, .66, .035);
+    const f = new T.Group(); f.position.set(-.09, Y, .2); f.scale.setScalar(.9); g.add(f);
+    const rnd = t => 1 - .16 * Math.pow(2 * t - 1, 2), pnt = t => 1 - .35 * Math.pow(Math.abs(2 * t - 1), 1.5);
+    fan(f, .2, .02, 0, 1.0, 1.72, .17, .3, rnd);          // soft back fin
+    fan(f, -.02, .02, 0, 1.15, 1.95, .2, .33, pnt);          // spiny back fin
+    fan(f, .24, .02, 0, -1.75, -1.05, .13, .24, rnd);       // fin under the tail
+    fan(f, -.14, -.02, 0, -2.0, -1.5, .16, .26, rnd);       // belly fin
+    fan(f, .5, .025, 0, -.95, .95, .02, .3, rnd);           // the broad round tail
+    fishBody(f);
+    // the lower jaw sticks out past the upper one, the mouth is a long line back to the cheek
+    ell(f, L('#cdbf90'), -.585, -.085, 0, .08, .034, .058);
+    const mp = []; for (let q = 0; q <= 8; q++) { const x = -.655 + q * .03, y = -.052 + Math.sin(q / 8 * PI) * -.008; mp.push([x, y, gZ(x, y) + .004]); } tube(f, L('#2c2012'), mp, [.0045, .0045]);
+    // the eye: small, gold ringed, high on the head; the gill cover is a curved line behind it
+    { const ex = -.4, ey = gProf(ex)[1] + .4 * gProf(ex)[2], ez = gZ(ex, ey); ell(f, L('#c99a2e'), ex, ey, ez + .003, .03, .03, .008, null, 1); ell(f, L('#0d0b09'), ex, ey, ez + .009, .019, .019, .008, null, 1); ell(f, L('#ffffff'), ex - .006, ey + .008, ez + .016, .005, .005, .003, null, 1); }
+    const gp = []; for (let q = 0; q <= 10; q++) { const s2 = -.85 + q / 10 * 1.7, y = gProf(-.27)[1] + s2 * gProf(-.27)[2] * .92, x = -.27 + .04 * (1 - s2 * s2), z = gZ(x, y) + .004; gp.push([x, y, z]); } tube(f, L('#4d3f24'), gp, [.005, .005]);
+    fan(f, -.2, -.06, gZ(-.2, -.06) + .006, -.5, .55, .0, .27, rnd);   // the broad side fin lies on her flank
+    blk(g, GOLD(), 0, Y - .255, .05, .3, .05, .014);
+  }
+
+  /* a smooth tube along a curve whose thickness changes from the first radius to the last (the merkitty's tail) */
+  function tube(g, m, pts, radii) {
+    const cv = new T.CatmullRomCurve3(pts.map(p => new T.Vector3(p[0], p[1], p[2]))), N = 32, S = 16, pos = [], uv = [], idx = [], fr = cv.computeFrenetFrames(N, false);
+    const rad = t => { const k = t * (radii.length - 1), i = Math.min(radii.length - 2, Math.floor(k)), f = k - i, e = f * f * (3 - 2 * f); return radii[i] + (radii[i + 1] - radii[i]) * e; };
+    for (let i = 0; i <= N; i++) { const t = i / N, P = cv.getPointAt(t), r = rad(t), n = fr.normals[i], b = fr.binormals[i]; for (let j = 0; j <= S; j++) { const a = j / S * PI * 2, c = Math.cos(a), s = Math.sin(a); pos.push(P.x + (n.x * c + b.x * s) * r, P.y + (n.y * c + b.y * s) * r, P.z + (n.z * c + b.z * s) * r); uv.push(j / S, t); } }
+    for (let i = 0; i < N; i++) for (let j = 0; j < S; j++) { const a = i * (S + 1) + j, b = a + S + 1; idx.push(a, a + 1, b, b, a + 1, b + 1); }
+    const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); geo.setIndex(idx); geo.computeVertexNormals();
+    const o = new T.Mesh(geo, m); o.userData.cv = cv; o.userData.rad = rad; g.add(o); return o;
+  }
+
+  /* ---------- the soft toys: a shark and a merkitty ---------- */
+  // Demi, 28 Nov: "horrifying". A round, chubby baby shark now: a big soft body, a white tummy, big shiny eyes, rosy cheeks and a little smile, no teeth and no open mouth.
+  function buildShark(g) {
+    const B = PL('#79a0c4', 's'), W = PL('#f8f3ea', 'sw'), CH = PL('#f6a9ba', 'sc'), FIN = PL('#6489ae', 'sf');
+    ell(g, B, 0, .17, -.01, .17, .17, .26); ell(g, W, 0, .115, .08, .135, .1, .22); ell(g, B, 0, .185, .24, .155, .15, .13);
+    [-1, 1].forEach(s => { bead(g, s * .082, .245, .345, .036); ell(g, CH, s * .125, .175, .335, .042, .028, .014, null, 1); ell(g, FIN, s * .185, .09, .05, .08, .022, .1, [0, s * -.5, s * .5]); ell(g, W, s * .03, .165, .37, .012, .008, .008, null, 1); });
+    tor(g, L('#d8607e'), 0, .205, .382, .05, .0075, [0, 0, PI], PI);   // a gentle smile
+    cone(g, FIN, 0, .335, -.04, .085, .2, [-.3, 0, 0], 12); cone(g, FIN, 0, .27, -.22, .04, .1, [-.5, 0, 0], 10);
+    ell(g, FIN, 0, .21, -.35, .02, .1, .075, [.55, 0, 0]); ell(g, FIN, 0, .1, -.36, .02, .075, .06, [-.6, 0, 0]);
+  }
+  function buildMerkitty(g0) {
+    const TL = PL('#9a7be0', 'mt'), TL2 = PL('#c4b0f5', 'ml'), FUR = PL('#c9ced6', 'mf'), WH = PL('#fbfbfb', 'mw'), PK = PL('#f6b6c8', 'mp'), DK = PL('#8a92a0', 'md'), SH = PL('#ffd1e0', 'mh');
+    const g = new T.Group(); g.position.x = -.2; g0.add(g);
+    // the tail sweeps out to her right along the floor and ends in a big fin that points up
+    ell(g, TL, 0, .15, 0, .16, .14, .16);
+    tube(g, TL, [[0, .15, 0], [.15, .11, .1], [.3, .1, .18], [.42, .13, .17], [.5, .21, .12], [.54, .3, .08]], [.15, .135, .11, .08, .052, .03]);
+    [[.59, .37, .06, .12, .05, 1.15], [.5, .39, .07, .12, .05, 1.95], [.55, .33, .075, .09, .04, 1.55]].forEach(([x, y, z, rx, ry, a]) => ell(g, TL2, x, y, z, rx, ry, .016, [0, 0, a]));
+    ell(g, FUR, 0, .3, .05, .1, .13, .09); ell(g, WH, 0, .28, .12, .06, .08, .04);
+    // her head is big and round, with big shiny eyes
+    ell(g, FUR, 0, .5, .06, .165, .145, .145); ell(g, WH, 0, .455, .17, .075, .05, .055);
+    [-1, 1].forEach(s => { cone(g, FUR, s * .1, .635, .035, .058, .115, [0, 0, s * -.2], 8); cone(g, PK, s * .1, .632, .05, .035, .08, [0, 0, s * -.2], 8); bead(g, s * .068, .53, .19, .03); ell(g, DK, s * .105, .475, .168, .012, .012, .008, null, 1); ell(g, FUR, s * .125, .28, .09, .035, .075, .035, [0, 0, s * -.35]); ell(g, WH, s * .135, .225, .1, .03, .03, .03, null, 1); });
+    ell(g, PK, 0, .495, .21, .016, .011, .011, null, 1); for (let i = -1; i <= 1; i++) { ell(g, DK, i * .032, .6, .165, .006, .02, .004, null, 1); [-1, 1].forEach(s => rod(g, WHITE(), [s * .1, .47, .185], [s * .22, .47 + i * .025, .17], .0014, 4)); }
+    // a string of pearls round her neck and a shell top
+    for (let i = 0; i < 9; i++) { const a = (i / 8 - .5) * 2.1, x = Math.sin(a) * .105, z = .05 + Math.cos(a) * .105; ell(g, WHITE(), x, .385 - Math.abs(a) * .02, z, .013, .013, .013, null, 1); }
+    [-1, 1].forEach(s => { ell(g, SH, s * .042, .335, .125, .042, .034, .012, [.2, 0, s * .25], 1); ell(g, PK, s * .042, .338, .133, .02, .015, .006, [.2, 0, s * .25], 1); });
+  }
+
+  /* ---------- the parrot plushie (Chatterbox) and the plushie basket (Zoo keeper) ---------- */
+  function buildParrot(g) {
+    const RED = PL('#e04a3a', 'pr'), YEL = PL('#f6c542', 'py'), BLU = PL('#3f82e0', 'pb'), WH = PL('#fbf5e6', 'pw'), BK = PL('#efe6d2', 'pk'), OR = PL('#f39a3a', 'po');
+    // a chubby scarlet macaw sitting up: a round red body, a white face patch, a big hooked beak, blue and yellow wings and a long tail
+    ell(g, RED, 0, .21, 0, .15, .19, .13); ell(g, RED, 0, .45, .03, .125, .12, .115); ell(g, WH, 0, .45, .105, .082, .082, .045);
+    [-1, 1].forEach(s => { bead(g, s * .052, .47, .14, .026); ell(g, BLU, s * .14, .2, -.01, .045, .15, .09, [0, 0, s * .12]); ell(g, YEL, s * .15, .15, -.005, .035, .08, .08, [0, 0, s * .12]); ell(g, OR, s * .055, .012, .075, .05, .02, .07); cone(g, [RED, YEL, BLU][s + 1], s * .04, .56, .0, .028, .09, [0, 0, s * -.3], 6); });
+    cone(g, YEL, 0, .575, .0, .03, .1, null, 6);
+    ell(g, BK, 0, .425, .17, .04, .048, .062, [.55, 0, 0]); ell(g, L('#3b3330'), 0, .385, .165, .026, .018, .036, [.2, 0, 0]);
+    ell(g, RED, 0, .09, -.16, .04, .045, .2, [-.5, 0, 0]); ell(g, BLU, -.045, .06, -.2, .03, .03, .17, [-.55, 0, -.2]); ell(g, BLU, .045, .06, -.2, .03, .03, .17, [-.55, 0, .2]); ell(g, YEL, 0, .05, -.24, .03, .03, .15, [-.6, 0, 0]);
+  }
+  // The basket's plushies are the real pet models, which are fine for one pet but about 150,000 triangles for ten: each big shape is thinned by vertex clustering (nearby points become one, colors averaged)
+  // until the pet is about 6,000 triangles, which is plenty for a 30 cm toy on a screen. Eyes and other small spheres are left as they are.
+  function thinGeo(geo, cell) {
+    const pos = geo.attributes.position, col = geo.attributes.color, idx = geo.index, n = pos.count, key = new Map(), map = new Int32Array(n), P = [], C = [], cnt = [];
+    for (let i = 0; i < n; i++) {
+      const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i), k = ((Math.round(x / cell) + 2048) * 4096 + Math.round(y / cell) + 2048) * 4096 + Math.round(z / cell) + 2048; let j = key.get(k);
+      if (j === undefined) { j = cnt.length; key.set(k, j); cnt.push(0); P.push(0, 0, 0); if (col) C.push(0, 0, 0); }
+      map[i] = j; cnt[j]++; P[j * 3] += x; P[j * 3 + 1] += y; P[j * 3 + 2] += z; if (col) { C[j * 3] += col.getX(i); C[j * 3 + 1] += col.getY(i); C[j * 3 + 2] += col.getZ(i); }
+    }
+    cnt.forEach((c, j) => { P[j * 3] /= c; P[j * 3 + 1] /= c; P[j * 3 + 2] /= c; if (col) { C[j * 3] /= c; C[j * 3 + 1] /= c; C[j * 3 + 2] /= c; } });
+    const I = [], tri = idx ? idx.count / 3 : n / 3, at = (t, c) => map[idx ? idx.getX(t * 3 + c) : t * 3 + c];
+    for (let t = 0; t < tri; t++) { const a = at(t, 0), b = at(t, 1), c = at(t, 2); if (a !== b && b !== c && a !== c) I.push(a, b, c); }
+    const g2 = new T.BufferGeometry(); g2.setAttribute('position', new T.Float32BufferAttribute(P, 3)); if (col) g2.setAttribute('color', new T.Float32BufferAttribute(C, 3)); g2.setIndex(I); g2.computeVertexNormals(); return g2;
+  }
+  const trisOf = m => { let n = 0; m.traverse(o => { if (o.isMesh) n += o.geometry.index ? o.geometry.index.count / 3 : o.geometry.attributes.position.count / 3; }); return n; };
+  function thinPet(m, sz, target) {
+    m.updateMatrixWorld(true); const parts = []; m.traverse(o => { if (o.isMesh && !o.isInstancedMesh && !o.isSkinnedMesh && o.geometry.attributes.position && (o.geometry.index ? o.geometry.index.count / 3 : o.geometry.attributes.position.count / 3) > 400) parts.push([o, o.geometry, o.matrixWorld.getMaxScaleOnAxis() || 1]); });
+    for (const N of [120, 96, 80, 66, 56, 46, 38, 30, 24]) {
+      parts.forEach(([o, g0, sc]) => { if (o.geometry !== g0) o.geometry.dispose(); o.geometry = thinGeo(g0, sz / N / sc); });
+      if (trisOf(m) <= target) break;
+    }
+    parts.forEach(([o, g0]) => g0.dispose());
+  }
+  function buildZoo(g) {
+    const WIC = L('#c8964f'), WIC2 = L('#a87634'), H = .32, RT = .6, RB = .46;
+    cyl(g, WIC, 0, H / 2, 0, RT, RB, H, null, 28, 1); cyl(g, WIC, 0, .01, 0, RB, RB, .02, null, 28);
+    [.12, .3, .5, .7, .88].forEach(k => tor(g, WIC2, 0, H * k, 0, RB + (RT - RB) * k + .004, .011, [PI / 2, 0, 0]));
+    for (let i = 0; i < 20; i++) { const a = i / 20 * PI * 2; rod(g, WIC2, [Math.sin(a) * RB, .0, Math.cos(a) * RB], [Math.sin(a) * (RT + .004), H, Math.cos(a) * (RT + .004)], .008, 5); }
+    tor(g, WIC2, 0, H, 0, RT, .02, [PI / 2, 0, 0]); ell(g, L('#5a3d22'), 0, H - .03, 0, RT * .93, .02, RT * .93);
+    [-1, 1].forEach(s => tor(g, WIC2, s * (RT - .005), H * .74, 0, .08, .013, [0, PI / 2, 0]));
+    // a plushie of every pet the Pet Store sells, heaped in the basket (the real pet models, made smaller and sat still)
+    const kinds = PETS.concat(typeof PETS_MORE !== 'undefined' ? PETS_MORE.filter(q => !q.secret) : []).map(q => q.id), n = kinds.length, outer = Math.min(n, 7);
+    kinds.forEach((id, i) => { let m; try { m = buildPet(id); } catch (e) { noteErr(e); return; } if (!m) return;
+      const inner = i >= outer, k0 = inner ? i - outer : i, cnt = inner ? n - outer : outer, a = k0 / cnt * PI * 2 + (inner ? .6 : 0), r = inner ? .12 : .35, base = H - .03 + (inner ? .09 : 0);
+      m.position.set(0, 0, 0); m.rotation.set(0, 0, 0); m.scale.setScalar(1); m.updateMatrixWorld(true);
+      let b = new T.Box3().setFromObject(m); const sz = Math.max(b.max.x - b.min.x, b.max.y - b.min.y, b.max.z - b.min.z, .05), k = (inner ? .25 : .29) / sz;
+      try { thinPet(m, sz, 6000); } catch (e) { noteErr(e); } m.updateMatrixWorld(true); b = new T.Box3().setFromObject(m); const c = b.getCenter(new T.Vector3());
+      m.scale.setScalar(k); m.rotation.y = a; m.position.set(Math.sin(a) * r - c.x * k * Math.cos(a) - c.z * k * Math.sin(a), base - b.min.y * k, Math.cos(a) * r + c.x * k * Math.sin(a) - c.z * k * Math.cos(a)); g.add(m); });
+  }
+
+  /* ---------- the trophy shelf ---------- */
+  function buildShelf(g) {
+    const WD = L('#5a3a22'), WD2 = L('#7a5232'), RD = L('#a8222f'), Gd = GOLD(), W = 1.2, H = 1.75, D = .4;
+    blk(g, WD, -W / 2 + .03, H / 2, 0, .06, H, D); blk(g, WD, W / 2 - .03, H / 2, 0, .06, H, D); blk(g, WD2, 0, H / 2, -D / 2 + .01, W, H, .02); blk(g, WD, 0, H + .02, .0, W + .06, .04, D + .04);
+    [.06, .52, .98, 1.4].forEach(y => blk(g, WD2, 0, y, .0, W - .06, .035, D - .02));
+    // top: a real gold crown (Demi, 28 Nov, "top crown needs work"): a band with five tall points and a gem on each, two arches over a red velvet cap, an orb on top, standing on a red cushion; a star at each side
+    ell(g, L('#b8323f'), 0, 1.45, 0, .19, .045, .16);
+    { const cw = new T.Group(); cw.position.set(0, 1.47, 0); g.add(cw);
+      cyl(cw, Gd, 0, .04, 0, .125, .13, .075, null, 30, 1); tor(cw, Gd, 0, .0, 0, .13, .01, [PI / 2, 0, 0]); tor(cw, Gd, 0, .078, 0, .125, .01, [PI / 2, 0, 0]);
+      ell(cw, L('#b8323f'), 0, .1, 0, .105, .075, .105);
+      for (let i = 0; i < 5; i++) { const a = i / 5 * PI * 2, x = Math.sin(a) * .122, z = Math.cos(a) * .122; cone(cw, Gd, x, .15, z, .042, .14, null, 10); ell(cw, Gd, x, .225, z, .019, .019, .019, null, 1); ell(cw, L(['#e8483d', '#3f9bff', '#4cc27a', '#ffd84a', '#c9a2ff'][i]), Math.sin(a) * .131, .04, Math.cos(a) * .131, .017, .02, .012, null, 1); }
+      [0, PI / 2].forEach(r => tor(cw, Gd, 0, .08, 0, .125, .009, [0, r, 0], PI)); ell(cw, Gd, 0, .21, 0, .02, .02, .02, null, 1); blk(cw, Gd, 0, .238, 0, .008, .03, .008); blk(cw, Gd, 0, .242, 0, .026, .008, .008); }
+    [-1, 1].forEach(s => { const st = new T.Group(); st.position.set(s * .4, 1.5, .02); g.add(st); for (let i = 0; i < 5; i++) { const a = i / 5 * PI * 2; cone(st, Gd, Math.sin(a) * .03, .04 + Math.cos(a) * .03, 0, .03, .09, [0, 0, -a], 8); } ell(st, Gd, 0, .04, 0, .04, .04, .02, null, 1); });
+    // second shelf: three gold cups
+    [[-.36, .85], [0, 1.15], [.36, .85]].forEach(([x, k]) => { const c = new T.Group(); c.position.set(x, 1.0, 0); c.scale.setScalar(k); g.add(c); cyl(c, WD, 0, .02, 0, .08, .09, .04); cyl(c, Gd, 0, .06, 0, .02, .05, .06); cyl(c, Gd, 0, .15, 0, .095, .035, .14, null, 22); tor(c, Gd, 0, .09, 0, .03, .008, [PI / 2, 0, 0]);
+      [-1, 1].forEach(s => tor(c, Gd, s * .095, .17, 0, .04, .008, [0, 0, s > 0 ? -PI / 2 : PI / 2], PI)); cyl(c, Gd, 0, .235, 0, .098, .098, .014); });
+    // third shelf: rosettes in the group colors
+    (window.KC_PRIZE_SECS || []).forEach(([k, n, col], i) => { const x = -.5 + (i % 6) * .2, y = .6 + (i < 6 ? .0 : .0); if (i >= 6) return; const r = new T.Group(); r.position.set(x, y + .12, .06); g.add(r); cyl(r, L(col), 0, 0, 0, .06, .06, .025, [PI / 2, 0, 0], 20); cyl(r, L('#fff6d8'), 0, 0, .014, .038, .038, .012, [PI / 2, 0, 0], 20); tor(r, Gd, 0, 0, .02, .05, .006, null);
+      blk(r, L(col), -.025, -.09, -.004, .035, .1, .01, [0, 0, .15]); blk(r, L(col), .025, -.09, -.004, .035, .1, .01, [0, 0, -.15]); });
+    // bottom: a big gold plaque and a gold star trophy
+    blk(g, Gd, -.28, .3, .12, .4, .24, .02); blk(g, WD, -.28, .3, .115, .44, .28, .014); cyl(g, WD, .3, .09, .02, .1, .12, .06); cyl(g, Gd, .3, .15, .02, .02, .02, .08); { const st = new T.Group(); st.position.set(.3, .28, .02); g.add(st); for (let i = 0; i < 5; i++) { const a = i / 5 * PI * 2; cone(st, Gd, Math.sin(a) * .06, Math.cos(a) * .06, 0, .06, .16, [0, 0, -a], 8); } ell(st, Gd, 0, 0, 0, .075, .075, .035, null, 1); }
+  }
+
+  /* ---------- the balloons ---------- */
+  const BAL = ['#ff8fb8', '#ffd84a', '#6fd0ff', '#c9a2ff', '#a8e8cf', '#ffffff', '#ff9b5e'];
+  const balloon = (g, c, x, y, z, s, tilt) => { const m = R.lacquer(c); ell(g, m, x, y, z, .1 * s, .12 * s, .1 * s, tilt, 1); cone(g, m, x, y - .12 * s - .012, z, .016 * s, .03 * s, [PI, 0, 0], 6); ell(g, WHITE(), x - .03 * s, y + .05 * s, z + .06 * s, .02 * s, .03 * s, .012 * s, null, 1); };
+  function buildArch(g) {
+    const R0 = .85, rr = rngOf(11), N = 15;
+    tor(g, WHITE(), 0, 0, 0, R0, .01, null, PI);
+    for (let i = 0; i < N; i++) {
+      const a = i / (N - 1) * PI, cx = Math.cos(a) * R0, cy = .12 + Math.sin(a) * (R0 + .06), c = BAL[(i * 3) % BAL.length];
+      balloon(g, c, cx, cy, 0, 1.05, null); balloon(g, BAL[(i * 3 + 2) % BAL.length], cx + Math.cos(a) * .07, cy + Math.sin(a) * .09, .09, .78, null); balloon(g, BAL[(i * 3 + 4) % BAL.length], cx - Math.cos(a) * .07, cy - Math.sin(a) * .07, -.08, .78, null);
+    }
+    [-1, 1].forEach(s => { cyl(g, GOLD(), s * R0, .04, 0, .1, .11, .08); ell(g, GOLD(), s * R0, .09, 0, .1, .02, .1, null, 1); });
+  }
+  function buildBunch(g) {
+    const gift = L('#6fd0ff'), rb = L('#ff8fb8'), cols = ['#ff8fb8', '#ffd84a', '#6fd0ff', '#c9a2ff', '#a8e8cf', '#ff9b5e', '#ffffff'];
+    blk(g, gift, 0, .12, 0, .3, .24, .3); blk(g, rb, 0, .12, 0, .315, .25, .06); blk(g, rb, 0, .12, 0, .06, .25, .315); ell(g, rb, -.045, .27, 0, .06, .035, .028, [0, 0, .4], 1); ell(g, rb, .045, .27, 0, .06, .035, .028, [0, 0, -.4], 1);
+    const top = [0, .25, 0];
+    [[-.3, 1.55, .05], [.28, 1.62, -.08], [.02, 1.82, .08], [-.12, 1.38, -.2], [.18, 1.35, .2], [-.34, 1.75, -.12], [.38, 1.8, .1]].forEach(([x, y, z], i) => { balloon(g, cols[i % cols.length], x, y, z, 1.45, null); rod(g, WHITE(), top, [x, y - .2, z], .002, 4); });
+  }
+
+  /* ---------- the birthday cake table ---------- */
+  function buildCake(g) {
+    const CL = L('#fffdf8'), PK = L('#ffb3cf'), LI = L('#e5c9ff'), CR = L('#fff4dc'), Y = .76;
+    cyl(g, L('#8a5a34'), 0, .36, 0, .05, .08, .72); cyl(g, L('#8a5a34'), 0, .03, 0, .24, .24, .05); cyl(g, L('#8a5a34'), 0, Y - .02, 0, .5, .5, .04, null, 28);
+    cyl(g, CL, 0, Y + .015, 0, .53, .53, .03, null, 28); cyl(g, CL, 0, Y - .22, 0, .56, .66, .5, null, 28, true);
+    for (let i = 0; i < 20; i++) { const a = i / 20 * PI * 2; ell(g, CL, Math.sin(a) * .62, Y - .46, Math.cos(a) * .62, .055, .045, .055, null, 1); }
+    tor(g, L('#ff8fb8'), 0, Y - .3, 0, .6, .012, [PI / 2, 0, 0]);
+    [[.3, .12, PK, 0], [.22, .11, CR, .12], [.15, .1, LI, .23]].forEach(([r, h, m, y]) => { cyl(g, m, 0, Y + .03 + y + h / 2, 0, r, r, h, null, 28); tor(g, CL, 0, Y + .03 + y + h, 0, r - .004, .012, [PI / 2, 0, 0]); for (let i = 0; i < 14; i++) { const a = i / 14 * PI * 2; ell(g, CL, Math.sin(a) * r, Y + .03 + y + h - .005, Math.cos(a) * r, .026, .036, .026, null, 1); } });
+    for (let i = 0; i < 14; i++) { const a = i * 2.4, r = .28 * (.5 + (i % 3) * .25); ell(g, L(BAL[i % BAL.length]), Math.sin(a) * r * .9, Y + .162, Math.cos(a) * r * .9, .009, .009, .009, null, 1); }
+    for (let i = 0; i < 3; i++) { const a = i / 3 * PI * 2 + .4, x = Math.sin(a) * .045, z = Math.cos(a) * .045; cyl(g, L(i % 2 ? '#ffd84a' : '#6fd0ff'), x, Y + .43, z, .007, .007, .08, null, 6); cone(g, L('#ffb23c', { emissive: '#ff9a20' }), x, Y + .49, z, .012, .035, null, 6); }
+    ell(g, L('#e2483d'), 0, Y + .39, 0, .024, .024, .024, null, 1);
+    [[.34, .1], [-.3, .2], [.1, -.4]].forEach(([x, z], i) => { cyl(g, L('#ffffff'), x, Y + .03, z, .075, .06, .018); if (i < 2) { cyl(g, L(i ? '#ffb3cf' : '#e5c9ff'), x, Y + .055, z, .035, .04, .04); ell(g, CL, x, Y + .085, z, .035, .025, .035, null, 1); ell(g, L('#e2483d'), x, Y + .11, z, .009, .009, .009, null, 1); } });
+    rod(g, R.chrome(), [-.28, Y + .045, -.22], [-.12, Y + .045, -.3], .004);
+  }
+
+  /* ---------- the golden kitty statue ---------- */
+  function buildStatue(g) {
+    const MB = L('#ece6da'), MB2 = L('#d8cfc0');
+    blk(g, MB2, 0, .05, 0, .78, .1, .78); blk(g, MB, 0, .3, 0, .6, .4, .6); blk(g, MB2, 0, .52, 0, .68, .05, .68); blk(g, GOLD(), 0, .28, .306, .26, .08, .012); tor(g, GOLD(), 0, .28, .31, .17, .006, null);
+    let base = save.look; try { if (typeof visitingHouse === 'function' && visitingHouse()) { const h = others.get(me.houseOwner); if (h && h.look) base = h.look; } } catch (e) { }   // in a friend's house it is HER kitty
+    const look = Object.assign({}, base || {}, { hat: '', neck: '', face: '', back: '', body: '', hair: '', earring: '', pat: 0 });
+    let cat; try { cat = buildCat(look); } catch (e) { noteErr(e); return; }
+    const GM = R.metal('#e8b830', 95, '#fff2b0'); cat.traverse(o => { if (o.isMesh) { if (o.material.type === 'MeshBasicMaterial' && o.geometry.type === 'CircleGeometry') o.visible = false; else o.material = GM; } else if (o.isSprite) o.visible = false; });
+    cat.position.set(0, .545, 0); cat.scale.multiplyScalar(1.05); g.add(cat);
+  }
+
+  /* ---------- registering the pieces ---------- */
+  const add = (id, name, icon, o) => { const f = FURN_BY_ID[id]; if (f) return Object.assign(f, { bake: 1 }, o); const n = Object.assign({ id, name, icon, price: 0, tab: 'Decor', bake: 1 }, o); n.i = FURN.length; FURN.push(n); FURN_BY_ID[id] = n; return n; };
+  add('przrod', 'Golden fishing rod', '🎣', { wall: 1, fp: [1.6, .12], b: buildRod });
+  add('przgrouper', 'Goliath Grouper mount', '🐟', { wall: 1, fp: [1.6, .1], b: buildGrouper });
+  add('przshark', 'Shark plushie', '🧸', { fp: [.5, .85], b: buildShark });
+  add('przmerkitty', 'Merkitty plushie', '🧸', { fp: [1.0, .6], b: buildMerkitty });
+  add('przshelf', 'Trophy shelf', '🏆', { fp: [1.3, .45], b: buildShelf });
+  add('przarch', 'Balloon arch', '🎈', { fp: [2.0, .5], b: buildArch });
+  add('przcake', 'Birthday cake table', '🎂', { fp: [1.3, 1.3], b: buildCake });
+  add('przballoons', 'Balloon bunch', '🎈', { fp: [.7, .7], b: buildBunch });
+  add('przstatue', 'Golden kitty statue', '🏆', { fp: [.85, .85], bake: 0, b: buildStatue });
+  add('przparrot', 'Parrot plushie', '🧸', { fp: [.5, .5], b: buildParrot });
+  add('przzoo', 'Plushie basket', '🧺', { fp: [1.3, 1.3], bake: 0, b: buildZoo });
+  // the decorating tray's kinds
+  { const kind = (n, re) => { const t = FURN_TYPES.find(t => t[1] === n); if (t && !t[2].source.includes(re.source)) t[2] = new RegExp(t[2].source + '|' + re.source); };
+    kind('On the wall', /^(przrod|przgrouper)/); kind('Toys and fun', /^(przshark|przmerkitty|przballoons|przparrot|przzoo)/); kind('Tables', /^przcake/); }
+  window.kcPrizeHouse = { ids: ['przrod', 'przgrouper', 'przshark', 'przmerkitty', 'przshelf', 'przarch', 'przcake', 'przballoons', 'przstatue', 'przparrot', 'przzoo'] };
 })();
 /* ================= A softer town song (Demi, 13 Nov: "something a little more subtle and soft, the piano is too harsh") =================
    The town's background music used to be a music-box tune in the top octave (C5 to C6, with a bright second and third harmonic on every note and a hard start).
